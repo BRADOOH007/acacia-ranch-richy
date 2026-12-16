@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqs } from '../data/faqs';
+import { site, contact } from '../data/site';
+
+const title = 'Frequently Asked Questions | Acacia Ranch';
+const description =
+  'Answers about staying at Acacia Ranch: location, transfers, half board and full board, children, helicopter arrivals, payment, check-in, packing and cancellations.';
+
+const staying = [faqs[0], faqs[2], faqs[3], faqs[4], faqs[8], faqs[9]];
+const gettingHere = [faqs[1], faqs[5], faqs[6], faqs[12]];
+const experiences = [faqs[10], faqs[11]];
+const practical = [faqs[7], faqs[13], faqs[14], faqs[15]];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<Base title={title} description={description} image="/og/faq.jpg" jsonLd={[faqSchema]}>
+  <PageHero
+    eyebrow="Good to know"
+    title="Frequently asked questions."
+    description="Practical answers about the ranch, the stay and the arrangements. If your question is not here, call or WhatsApp us."
+    image="fireplace-swing"
+    imageAlt="Fireplace and swing at Acacia Ranch"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ', href: '/faq/' }]}
+  >
+    <div class="actions">
+      <a class="btn" href={contact.whatsappHref} target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn btn--ghost" href="/book/">Book your stay</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="The stay" title="Staying at the ranch" />
+      <FaqList items={staying} openFirst />
+
+      <div class="mt-5">
+        <SectionHead eyebrow="Arrivals" title="Getting here" />
+        <FaqList items={gettingHere} />
+      </div>
+
+      <div class="mt-5">
+        <SectionHead eyebrow="Experiences" title="Experiences & dining" />
+        <FaqList items={experiences} />
+      </div>
+
+      <div class="mt-5">
+        <SectionHead eyebrow="Practical" title="Payment, packing & policies" />
+        <FaqList items={practical} />
+        <div class="note-box mt-4">
+          Still unsure? Call {site.phoneDisplay} or send a WhatsApp message. We would rather answer a
+          question than have you guess.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    image="deck"
+    eyebrow="Acacia Ranch"
+    title="Ask us anything."
+    text="Availability, suites, celebrations, transfers, dietary needs — send the question and we will reply properly."
+    ctaLabel="Contact the ranch"
+    ctaHref="/contact/"
+    secondaryLabel="Book your stay"
+    secondaryHref="/book/" imageAlt="The deck at Acacia Ranch" />
+</Base>

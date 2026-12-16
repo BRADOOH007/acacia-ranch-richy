@@ -1,0 +1,201 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ArrivalPackage from '../../components/ArrivalPackage.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { roadPackages } from '../../data/arrivals';
+import type { Faq } from '../../data/faqs';
+import { kes, usd } from '../../lib/format';
+
+const title = 'VIP Road Arrivals in Laikipia | Acacia Ranch';
+const description =
+  'Chauffeured VIP road arrivals at Acacia Ranch, Laikipia: Mercedes-Benz and Range Rover convoys, security escorts and red-carpet receptions. From KES 65,000.';
+
+const from = Math.min(...roadPackages.map((pkg) => pkg.price));
+
+const roadFaqs: Faq[] = [
+  {
+    q: 'Where do the VIP road arrivals begin?',
+    a: 'Pick-up is arranged around your arrival point — JKIA, Wilson Airport, a Nairobi hotel or residence, or Nanyuki. Share your flight details and we will confirm the meeting point and timing.',
+  },
+  {
+    q: 'Is a security escort included?',
+    a: 'Yes. Each VIP road package includes licensed private security personnel and escort vehicles, as listed for the specific level. The number of escorts increases with the package.',
+  },
+  {
+    q: 'How much luggage can we bring?',
+    a: 'The vehicles carry a normal complement of luggage for the stated number of guests. Tell us the number of bags and we will confirm the right vehicle and convoy.',
+  },
+  {
+    q: 'Can the convoy stop for photographs?',
+    a: 'Yes. The packages include scenic stops, refreshments and photography at various levels. Tell us what you would like to capture and we will build it into the route.',
+  },
+];
+
+const roadSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'VIP road arrival packages at Acacia Ranch',
+  itemListElement: roadPackages.map((pkg, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: pkg.name,
+    offers: {
+      '@type': 'Offer',
+      price: pkg.price,
+      priceCurrency: 'KES',
+    },
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: roadFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  image="/og/arrivals.jpg"
+  imageAlt="VIP road arrival at Acacia Ranch"
+  jsonLd={[roadSchema, faqSchema]}
+>
+  <PageHero
+    eyebrow="VIP road arrivals"
+    title="A quieter kind of entrance."
+    description="Chauffeured Mercedes-Benz and Range Rover convoys, licensed security escorts and a considered welcome at the ranch. Four levels, from Executive to Presidential."
+    image="royalroad-1"
+    imageAlt="Range Rover convoy on a Kenyan road"
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Arrivals', href: '/arrivals/' },
+      { label: 'VIP Road Arrivals', href: '/arrivals/vip-road/' },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan a VIP arrival</a>
+      <a class="btn btn--ghost" href="#packages">See the four levels</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">By road</p>
+        <h2>Private, unhurried, discreet.</h2>
+        <p class="lead mt-3">
+          Not every arrival needs altitude. A chauffeured convoy gives you the landscape at eye
+          level, a comfortable seat and the sense that the holiday started the moment you were met.
+        </p>
+        <p>
+          The four levels pair luxury vehicles with professional chauffeurs, licensed security
+          escorts and a sequence of small privileges: refreshments, scenic stops, floral welcomes,
+          photography and, at the top, a presidential-style reception.
+        </p>
+        <p>
+          Vehicles include the Mercedes-Benz GLE, S560 and G-Wagon, and the Range Rover
+          Autobiography. Each package states the capacity and the escort arrangement.
+        </p>
+        <div class="fact-row mt-4">
+          <div><b>4</b><span>Levels</span></div>
+          <div><b>2–3</b><span>Guests per vehicle</span></div>
+          <div><b>From {kes(from)}</b><span>Per trip</span></div>
+        </div>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Enquire</a>
+          <a class="btn btn--line" href="/arrivals/">All arrivals</a>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="eliteroad-2" alt="Chauffeured VIP vehicle in Kenya" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">Chauffeured arrivals · Laikipia</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="packages">
+    <div class="container">
+      <SectionHead
+        eyebrow="The four levels"
+        title="Choose your convoy"
+        intro="Each level includes the essentials of the level before it, plus its own vehicles, escorts and welcome."
+      />
+      <div class="grid grid--2">
+        {roadPackages.map((pkg) => (
+          <ArrivalPackage
+            name={pkg.name}
+            level={pkg.level}
+            price={pkg.price}
+            unit="per trip"
+            image={pkg.image}
+            position={pkg.position}
+            items={pkg.items ?? []}
+            meta={`${pkg.vehicle} · Up to ${pkg.max} guests`}
+            imageAlt={pkg.name}
+          />
+        ))}
+      </div>
+      <p class="small mt-4">
+        Prices are per trip in Kenyan Shillings. US dollar figures are approximate at 1 USD = KES
+        128. Routing, pick-up point and timing are confirmed with your booking.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="reveal">
+        <p class="eyebrow">The route</p>
+        <h2>Nairobi to Naro Moru, properly done.</h2>
+        <p class="lead mt-3">
+          The drive north leaves the city behind and climbs into the highlands. On clear days Mount
+          Kenya appears ahead; the last stretch is quiet countryside.
+        </p>
+        <p>
+          The convoy is coordinated to your flight or your preferred departure time. Stops for
+          refreshments and photographs are built into the higher packages.
+        </p>
+        <ul class="check-list mt-3">
+          <li>Pick-up from JKIA, Wilson Airport, Nairobi hotels or residences</li>
+          <li>Professional chauffeur for the full journey</li>
+          <li>Licensed private security personnel and escort vehicles</li>
+          <li>Refreshments and scenic stops as listed</li>
+          <li>Arrival welcome at Acacia Ranch</li>
+        </ul>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Plan your arrival</a>
+          <a class="btn btn--line" href="/arrivals/transfers/">Simpler transfers</a>
+        </div>
+      </div>
+      <div class="media-frame media-frame--wide reveal reveal-delay-1">
+        <Photo name="presroad-2" alt="Presidential convoy vehicle in Kenya" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="VIP road questions" center />
+      <FaqList items={roadFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand
+    image="royalroad-3"
+    eyebrow="VIP road arrivals"
+    title="Arrive on your own terms."
+    text="Send us your pick-up point, flight details and preferred level. We will confirm the convoy and the welcome."
+    ctaLabel="Plan a VIP arrival"
+    ctaHref="/book/" imageAlt="VIP road convoy near Acacia Ranch" />
+</Base>

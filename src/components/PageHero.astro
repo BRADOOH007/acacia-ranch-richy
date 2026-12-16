@@ -1,0 +1,86 @@
+---
+import Photo from './Photo.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  image: string;
+  imageAlt: string;
+  crumbs?: Crumb[];
+  wide?: boolean;
+  position?: string;
+}
+
+const { eyebrow, title, description, image, imageAlt, crumbs = [], wide = false, position } = Astro.props;
+
+const breadcrumbSchema =
+  crumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.label,
+          ...(crumb.href ? { item: new URL(crumb.href, Astro.site).href } : {}),
+        })),
+      }
+    : null;
+---
+
+<section class="page-hero">
+  <div class="page-hero__media">
+    <Photo
+      name={image}
+      alt={imageAlt}
+      widths={[900, 1400, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      position={position}
+    />
+  </div>
+  <div class="container">
+    <div class={`page-hero__content${wide ? ' page-hero__content--wide' : ''}`}>
+      {crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            {crumbs.map((crumb, index) => (
+              <li>
+                {crumb.href ? (
+                  <a href={crumb.href}>{crumb.label}</a>
+                ) : (
+                  <span aria-current="page">{crumb.label}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {description && <p>{description}</p>}
+      <slot />
+    </div>
+  </div>
+</section>
+
+{breadcrumbSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
+
+<style>
+  .page-hero .eyebrow {
+    color: var(--gold-soft);
+  }
+  .page-hero__content--wide {
+    max-width: 960px;
+  }
+  .page-hero__content :global(.actions) {
+    margin-top: 1.6rem;
+  }
+</style>

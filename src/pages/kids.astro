@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Gallery from '../components/Gallery.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import { kidsActivities, kidsActivitiesTotal } from '../data/experiences';
+import { faqs } from '../data/faqs';
+import { kes, usd } from '../lib/format';
+
+const title = "Kids' Activities in Laikipia | Acacia Ranch";
+const description =
+  "Twelve kids' activities at Acacia Ranch, Laikipia: gaming, quad bikes, climbing, trampoline, train rides, cycling, boating, pool, skating and go-karting.";
+
+const kidsFaqs = [faqs[4], faqs[2], faqs[12]];
+
+const galleryItems = [
+  { name: 'gaming-1', alt: "Gaming lounge with PlayStation and Xbox at Acacia Ranch", caption: 'Gaming lounge' },
+  { name: 'gaming-2', alt: "Children's games room at Acacia Ranch", caption: 'Games room' },
+  { name: 'zip-3', alt: "Outdoor adventure activity at Acacia Ranch", caption: 'Outdoor adventure' },
+  { name: 'horse-3', alt: "Horse riding at Acacia Ranch", caption: 'Pony and horse riding' },
+  { name: 'paintball-2', alt: "Paintball for older children at Acacia Ranch", caption: 'Paintball' },
+  { name: 'picnic-2', alt: "Picnic setup on the ranch lawn", caption: 'Lawn games and picnics' },
+];
+
+const priceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: "Kids' activities at Acacia Ranch",
+  itemListElement: kidsActivities.map((activity, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: activity.name,
+    offers: {
+      '@type': 'Offer',
+      price: activity.price,
+      priceCurrency: 'KES',
+    },
+  })),
+};
+---
+
+<Base title={title} description={description} image="/og/experiences.jpg" jsonLd={[priceSchema]}>
+  <PageHero
+    eyebrow="For younger guests"
+    title="Twelve ways to spend the day."
+    description="A gaming lounge, quad bikes, climbing towers, a heated pool, go-karting and more — enough to keep children happily occupied while the grown-ups take the long lunch."
+    image="gaming-1"
+    imageAlt="Gaming lounge at Acacia Ranch"
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Experiences', href: '/experiences/' },
+      { label: "Kids' Activities", href: '/kids/' },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan a family stay</a>
+      <a class="btn btn--ghost" href="#prices">Prices</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">Family stays</p>
+        <h2>Room to be children.</h2>
+        <p class="lead mt-3">
+          The ranch is generous with space, which is exactly what children need. The activities are
+          supervised, spread across the property and easy to dip in and out of.
+        </p>
+        <p>
+          For Full Board guests, all twelve kids' activities are complimentary — a genuinely useful
+          inclusion for families staying more than a night. Half board guests and day visitors pay
+          per child, per activity.
+        </p>
+        <p>
+          Tell us the ages of your children when you enquire. Some activities, including quad bikes
+          and go-karting, are supervised and may suit older children better.
+        </p>
+        <div class="note-box mt-4">
+          <strong>Full Board:</strong> all twelve kids' activities are complimentary. Ask us about a
+          combined Kids Adventure Pass when you book.
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="gaming-2" alt="Children's games room at Acacia Ranch" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">The games room · Acacia Ranch</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="prices">
+    <div class="container">
+      <SectionHead
+        eyebrow="Prices"
+        title="Kids' activities, per child"
+        intro="Charged per child for half board guests and day visitors. Complimentary for Full Board guests."
+        split
+      >
+        <span class="tag">12 activities</span>
+      </SectionHead>
+
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col" class="num">Price per child</th>
+              <th scope="col" class="num">Approx. USD</th>
+            </tr>
+          </thead>
+          <tbody>
+            {kidsActivities.map((activity, index) => (
+              <tr>
+                <td>
+                  {String(index + 1).padStart(2, '0')} · {activity.name}
+                </td>
+                <td class="num">{kes(activity.price)}</td>
+                <td class="num">{usd(activity.price)}</td>
+              </tr>
+            ))}
+            <tr class="is-total">
+              <td>All twelve, purchased separately</td>
+              <td class="num">{kes(kidsActivitiesTotal)}</td>
+              <td class="num">{usd(kidsActivitiesTotal)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small mt-3">
+        Prices are in Kenyan Shillings. US dollar figures are approximate at 1 USD = KES 128.
+        Activities are subject to supervision requirements, availability and weather.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="Gallery" title="A happy kind of busy" split>
+        <a class="btn btn--line" href="/experiences/">All experiences</a>
+      </SectionHead>
+      <Gallery items={galleryItems} />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="Family questions" center />
+      <FaqList items={kidsFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand
+    image="pool"
+    eyebrow="Family stays"
+    title="Bring them. They will be fine."
+    text="Tell us the ages of your children and how many nights you are staying. We will suggest a suite and the right board basis for the family."
+    ctaLabel="Plan a family stay"
+    ctaHref="/book/" imageAlt="Heated swimming pool at Acacia Ranch" />
+</Base>

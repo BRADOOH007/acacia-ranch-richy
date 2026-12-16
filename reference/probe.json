@@ -1,0 +1,583 @@
+{
+  "orig": [
+    {
+      "id": "suites",
+      "h": 1990,
+      "headH": 162,
+      "levelsTop": 3284,
+      "levelsH": 1471,
+      "cards": [
+        {
+          "h": 708,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 288,
+          "h3H": 58,
+          "pText": "Our most exclusive residence: expansive living spaces, spa-inspired bathrooms and complete",
+          "pLines": 4,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 3945
+        },
+        {
+          "h": 708,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 288,
+          "h3H": 29,
+          "pText": "An exclusive luxury retreat experience: refined comfort, breathtaking natural surroundings",
+          "pLines": 5,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 3945
+        },
+        {
+          "h": 708,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 288,
+          "h3H": 29,
+          "pText": "Experience elevated luxury, breathtaking views and exceptional comfort in our beautifully ",
+          "pLines": 5,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 3945
+        },
+        {
+          "h": 735,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 315,
+          "h3H": 58,
+          "pText": "Escape the ordinary and experience mountain luxury: refined comfort, breathtaking mountain",
+          "pLines": 5,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 4707
+        },
+        {
+          "h": 735,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 315,
+          "h3H": 29,
+          "pText": "Indulge in an extraordinary luxury escape: elegant interiors, exceptional comfort and brea",
+          "pLines": 6,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 4707
+        },
+        {
+          "h": 735,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 315,
+          "h3H": 29,
+          "pText": "Escape into a world of tranquility, elegance and exceptional comfort: wake up to peaceful ",
+          "pLines": 6,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 4707
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "h": 3112,
+      "headH": 246,
+      "levelsTop": 9744,
+      "levelsH": 2191,
+      "cards": [
+        {
+          "h": 1041,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 741,
+          "h3H": 29,
+          "pText": "An intimate and elegant journey above the breathtaking landscapes of Mt. Kenya.",
+          "pLines": 2,
+          "ulH": 292,
+          "detH": 32,
+          "actsTop": 10737
+        },
+        {
+          "h": 1041,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 741,
+          "h3H": 29,
+          "pText": "Elevated comfort, personalized hospitality and a sophisticated arrival.",
+          "pLines": 2,
+          "ulH": 292,
+          "detH": 32,
+          "actsTop": 10737
+        },
+        {
+          "h": 1041,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 741,
+          "h3H": 29,
+          "pText": "For guests who expect exceptional hospitality and a grand entrance.",
+          "pLines": 2,
+          "ulH": 268,
+          "detH": 32,
+          "actsTop": 10737
+        },
+        {
+          "h": 1122,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 822,
+          "h3H": 29,
+          "pText": "A distinguished aerial experience with royal hospitality and exclusive scenic encounters.",
+          "pLines": 2,
+          "ulH": 349,
+          "detH": 32,
+          "actsTop": 11888
+        },
+        {
+          "h": 1122,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 822,
+          "h3H": 29,
+          "pText": "The pinnacle of exclusivity, designed for distinguished guests seeking an extraordinary ar",
+          "pLines": 3,
+          "ulH": 317,
+          "detH": 32,
+          "actsTop": 11888
+        }
+      ]
+    },
+    {
+      "id": "transfers",
+      "h": 2965,
+      "headH": 218,
+      "levelsTop": 12828,
+      "levelsH": 1647,
+      "cards": [
+        {
+          "h": 801,
+          "phH": 360,
+          "imgH": 360,
+          "bodyH": 441,
+          "h3H": 29,
+          "pText": null,
+          "pLines": null,
+          "ulH": 186,
+          "detH": 31,
+          "actsTop": 13581
+        },
+        {
+          "h": 801,
+          "phH": 360,
+          "imgH": 360,
+          "bodyH": 441,
+          "h3H": 29,
+          "pText": null,
+          "pLines": null,
+          "ulH": 186,
+          "detH": 31,
+          "actsTop": 13581
+        },
+        {
+          "h": 816,
+          "phH": 360,
+          "imgH": 360,
+          "bodyH": 456,
+          "h3H": 29,
+          "pText": null,
+          "pLines": null,
+          "ulH": 201,
+          "detH": 31,
+          "actsTop": 14427
+        },
+        {
+          "h": 816,
+          "phH": 360,
+          "imgH": 360,
+          "bodyH": 456,
+          "h3H": 29,
+          "pText": null,
+          "pLines": null,
+          "ulH": 201,
+          "detH": 31,
+          "actsTop": 14427
+        },
+        {
+          "h": 512,
+          "phH": 260,
+          "imgH": 260,
+          "bodyH": 252,
+          "h3H": 29,
+          "pText": "Comfortable group travel with scenic countryside views.",
+          "pLines": 1,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 15171
+        },
+        {
+          "h": 512,
+          "phH": 260,
+          "imgH": 260,
+          "bodyH": 252,
+          "h3H": 29,
+          "pText": "Exclusive transport for families, groups and private travellers.",
+          "pLines": 1,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 15171
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "h": 5860,
+      "headH": 162,
+      "levelsTop": null,
+      "levelsH": null,
+      "cards": []
+    },
+    {
+      "id": "team",
+      "h": 1951,
+      "headH": 235,
+      "levelsTop": 21669,
+      "levelsH": 1300,
+      "cards": [
+        {
+          "h": 1300,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 1000,
+          "h3H": 58,
+          "pText": "A Focused & Refreshing Team Experience",
+          "pLines": 1,
+          "ulH": 664,
+          "detH": 44,
+          "actsTop": 22922
+        },
+        {
+          "h": 1300,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 1000,
+          "h3H": 58,
+          "pText": "The Complete Outdoor Team Experience",
+          "pLines": 1,
+          "ulH": 664,
+          "detH": 44,
+          "actsTop": 22922
+        },
+        {
+          "h": 1300,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 1000,
+          "h3H": 58,
+          "pText": "Our premium, fully coordinated corporate day",
+          "pLines": 1,
+          "ulH": 664,
+          "detH": 44,
+          "actsTop": 22922
+        }
+      ]
+    },
+    {
+      "id": "reserve",
+      "h": 617,
+      "headH": null,
+      "levelsTop": null,
+      "levelsH": null,
+      "cards": []
+    }
+  ],
+  "local": [
+    {
+      "id": "suites",
+      "h": 1950,
+      "headH": 162,
+      "levelsTop": 3284,
+      "levelsH": 1431,
+      "cards": [
+        {
+          "h": 688,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 268,
+          "h3H": 58,
+          "pText": "Our most exclusive residence: expansive living spaces, spa-inspired bathrooms and complete",
+          "pLines": 4,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 3925
+        },
+        {
+          "h": 688,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 268,
+          "h3H": 29,
+          "pText": "An exclusive luxury retreat experience: refined comfort, breathtaking natural surroundings",
+          "pLines": 5,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 3925
+        },
+        {
+          "h": 688,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 268,
+          "h3H": 29,
+          "pText": "Experience elevated luxury, breathtaking views and exceptional comfort in our beautifully ",
+          "pLines": 5,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 3925
+        },
+        {
+          "h": 715,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 295,
+          "h3H": 58,
+          "pText": "Escape the ordinary and experience mountain luxury: refined comfort, breathtaking mountain",
+          "pLines": 5,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 4667
+        },
+        {
+          "h": 715,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 295,
+          "h3H": 29,
+          "pText": "Indulge in an extraordinary luxury escape: elegant interiors, exceptional comfort and brea",
+          "pLines": 6,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 4667
+        },
+        {
+          "h": 715,
+          "phH": 420,
+          "imgH": 420,
+          "bodyH": 295,
+          "h3H": 29,
+          "pText": "Escape into a world of tranquility, elegance and exceptional comfort: wake up to peaceful ",
+          "pLines": 6,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 4667
+        }
+      ]
+    },
+    {
+      "id": "sky",
+      "h": 3096,
+      "headH": 246,
+      "levelsTop": 9704,
+      "levelsH": 2175,
+      "cards": [
+        {
+          "h": 1045,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 745,
+          "h3H": 29,
+          "pText": "An intimate and elegant journey above the breathtaking landscapes of Mt. Kenya.",
+          "pLines": 2,
+          "ulH": 316,
+          "detH": 32,
+          "actsTop": 10702
+        },
+        {
+          "h": 1045,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 745,
+          "h3H": 29,
+          "pText": "Elevated comfort, personalized hospitality and a sophisticated arrival.",
+          "pLines": 2,
+          "ulH": 316,
+          "detH": 32,
+          "actsTop": 10702
+        },
+        {
+          "h": 1045,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 745,
+          "h3H": 29,
+          "pText": "For guests who expect exceptional hospitality and a grand entrance.",
+          "pLines": 2,
+          "ulH": 292,
+          "detH": 32,
+          "actsTop": 10702
+        },
+        {
+          "h": 1102,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 802,
+          "h3H": 29,
+          "pText": "A distinguished aerial experience with royal hospitality and exclusive scenic encounters.",
+          "pLines": 2,
+          "ulH": 349,
+          "detH": 32,
+          "actsTop": 11832
+        },
+        {
+          "h": 1102,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 802,
+          "h3H": 29,
+          "pText": "The pinnacle of exclusivity, designed for distinguished guests seeking an extraordinary ar",
+          "pLines": 3,
+          "ulH": 317,
+          "detH": 32,
+          "actsTop": 11832
+        }
+      ]
+    },
+    {
+      "id": "transfers",
+      "h": 2905,
+      "headH": 218,
+      "levelsTop": 12772,
+      "levelsH": 1607,
+      "cards": [
+        {
+          "h": 781,
+          "phH": 360,
+          "imgH": 360,
+          "bodyH": 421,
+          "h3H": 29,
+          "pText": null,
+          "pLines": null,
+          "ulH": 186,
+          "detH": 31,
+          "actsTop": 13506
+        },
+        {
+          "h": 781,
+          "phH": 360,
+          "imgH": 360,
+          "bodyH": 421,
+          "h3H": 29,
+          "pText": null,
+          "pLines": null,
+          "ulH": 186,
+          "detH": 31,
+          "actsTop": 13506
+        },
+        {
+          "h": 796,
+          "phH": 360,
+          "imgH": 360,
+          "bodyH": 436,
+          "h3H": 29,
+          "pText": null,
+          "pLines": null,
+          "ulH": 201,
+          "detH": 31,
+          "actsTop": 14331
+        },
+        {
+          "h": 796,
+          "phH": 360,
+          "imgH": 360,
+          "bodyH": 436,
+          "h3H": 29,
+          "pText": null,
+          "pLines": null,
+          "ulH": 201,
+          "detH": 31,
+          "actsTop": 14331
+        },
+        {
+          "h": 492,
+          "phH": 260,
+          "imgH": 260,
+          "bodyH": 232,
+          "h3H": 29,
+          "pText": "Comfortable group travel with scenic countryside views.",
+          "pLines": 1,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 15055
+        },
+        {
+          "h": 492,
+          "phH": 260,
+          "imgH": 260,
+          "bodyH": 232,
+          "h3H": 29,
+          "pText": "Exclusive transport for families, groups and private travellers.",
+          "pLines": 1,
+          "ulH": null,
+          "detH": null,
+          "actsTop": 15055
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "h": 5856,
+      "headH": 162,
+      "levelsTop": null,
+      "levelsH": null,
+      "cards": []
+    },
+    {
+      "id": "team",
+      "h": 1917,
+      "headH": 221,
+      "levelsTop": 21536,
+      "levelsH": 1280,
+      "cards": [
+        {
+          "h": 1280,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 980,
+          "h3H": 58,
+          "pText": "A Focused & Refreshing Team Experience",
+          "pLines": 1,
+          "ulH": 664,
+          "detH": 44,
+          "actsTop": 22769
+        },
+        {
+          "h": 1280,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 980,
+          "h3H": 58,
+          "pText": "The Complete Outdoor Team Experience",
+          "pLines": 1,
+          "ulH": 664,
+          "detH": 44,
+          "actsTop": 22769
+        },
+        {
+          "h": 1280,
+          "phH": 300,
+          "imgH": 300,
+          "bodyH": 980,
+          "h3H": 58,
+          "pText": "Our premium, fully coordinated corporate day",
+          "pLines": 1,
+          "ulH": 664,
+          "detH": 44,
+          "actsTop": 22769
+        }
+      ]
+    },
+    null
+  ]
+}

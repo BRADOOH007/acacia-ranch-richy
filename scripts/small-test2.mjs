@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import { transform } from '@astrojs/compiler';
+const src = fs.readFileSync('src/pages/index.astro', 'utf8');
+const start = src.indexOf('<table class="ktable"');
+const end = src.indexOf('</table>', start) + 8;
+const chunk = src.slice(start, end);
+const mod = src.slice(0, start) + chunk.replace(/<small>/g, '<span class="sm">').replace(/<\/small>/g, '</span>') + src.slice(end);
+const r = await transform(mod, { filename: 'index.astro' });
+const lines = r.code.split('\n');
+const i = lines.findIndex((l) => l.includes('class="ktable"'));
+console.log(lines.slice(i, i + 20).join('\n'));
+console.log('small count', (r.code.match(/<small/g) || []).length);

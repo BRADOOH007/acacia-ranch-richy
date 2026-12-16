@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import { teamPackages } from '../data/team';
+import type { Faq } from '../data/faqs';
+import { kes, usd } from '../lib/format';
+
+const title = 'Corporate Team Building in Laikipia | Acacia Ranch';
+const description =
+  'Corporate team building at Acacia Ranch: half-day, full-day and retreats with facilitation, archery, Team Olympics, painting and lunch. From KES 5,000 pp.';
+
+const teamFaqs: Faq[] = [
+  {
+    q: 'What group sizes can you host?',
+    a: 'The ranch hosts corporate teams, NGOs, institutions, schools, colleges, church groups and associations. Tell us the number of participants and we will confirm the format, facilitators and spaces.',
+  },
+  {
+    q: 'Is accommodation included in the team building price?',
+    a: 'No. Team building packages are priced per person for the programme, meals and equipment listed. Accommodation and transport are quoted separately so you can choose the right stay for the group.',
+  },
+  {
+    q: 'Can you cater for dietary requirements?',
+    a: 'Yes. Tell us about allergies, dietary preferences and any accessibility needs when you enquire, and the kitchen and facilitation team will plan around them.',
+  },
+  {
+    q: 'Can we customize the programme?',
+    a: 'Yes. The packages are a starting point. We can adjust timings, activities, branding, awards and the balance between competition and facilitated conversation.',
+  },
+];
+
+const teamSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Team building packages at Acacia Ranch',
+  itemListElement: teamPackages.map((pkg, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: pkg.name,
+    offers: {
+      '@type': 'Offer',
+      price: pkg.price,
+      priceCurrency: 'KES',
+    },
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: teamFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  image="/og/team-building.jpg"
+  imageAlt="Corporate team building at Acacia Ranch"
+  jsonLd={[teamSchema, faqSchema]}
+>
+  <PageHero
+    eyebrow="Corporate & groups"
+    title="Team building with a view."
+    description="Half-day, full-day and fully facilitated retreats in the Laikipia countryside. Games, archery, Sip & Paint and a proper lunch together — designed around the outcome you want."
+    image="teamfull-2"
+    imageAlt="Team building activities at Acacia Ranch"
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Team Building', href: '/team-building/' },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan a team retreat</a>
+      <a class="btn btn--ghost" href="#packages">See packages</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">Why here</p>
+        <h2>Out of the office, into the open.</h2>
+        <p class="lead mt-3">
+          A good retreat changes the way a team talks to each other. The ranch gives you space,
+          fresh air and a programme that mixes competition with conversation.
+        </p>
+        <p>
+          Three packages run from a focused half day to the full Ultimate Corporate Retreat, with
+          professional facilitation, outdoor games, archery, Team Olympics and a generous lunch.
+          Accommodation and transport are quoted separately, so the group can stay overnight or
+          simply come out for the day.
+        </p>
+        <div class="fact-row mt-4">
+          <div><b>3</b><span>Packages</span></div>
+          <div><b>3½–8 hrs</b><span>Duration</span></div>
+          <div><b>From {kes(5000)}</b><span>Per person</span></div>
+          <div><b>Laikipia</b><span>Mount Kenya region</span></div>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="teamult-2" alt="Corporate retreat group at Acacia Ranch" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">Facilitated, outdoors, unhurried</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="packages">
+    <div class="container">
+      <SectionHead
+        eyebrow="Packages"
+        title="Three ways to bring the team together"
+        intro="Priced per person. Each package includes facilitation, equipment, refreshments and the meals listed."
+      />
+
+      {teamPackages.map((pkg, index) => (
+        <div class={`feature-row${index % 2 === 1 ? ' feature-row--reverse' : ''}`}>
+          <div class="feature-row__media reveal">
+            <Photo
+              name={pkg.image}
+              alt={pkg.name}
+              widths={[520, 900, 1300]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+          <div class="feature-row__body reveal reveal-delay-1">
+            <p class="eyebrow">Package {String(index + 1).padStart(2, '0')}{pkg.badge ? ` · ${pkg.badge}` : ''}</p>
+            <h2>{pkg.name}</h2>
+            <p class="lead">{pkg.tag}</p>
+            <div class="fact-row">
+              <div><b>{kes(pkg.price)}</b><span>Per person</span></div>
+              <div><b>{pkg.duration}</b><span>Duration</span></div>
+              <div><b>{pkg.items.length}</b><span>Inclusions</span></div>
+            </div>
+            <ul class="check-list mt-3">
+              {pkg.items.slice(0, 5).map((item) => <li>{item}</li>)}
+            </ul>
+            <details class="pkg-details">
+              <summary>All inclusions & sample schedule</summary>
+              <ul class="check-list">
+                {pkg.items.map((item) => <li>{item}</li>)}
+              </ul>
+              <div class="team-schedule mt-4">
+                {pkg.schedule.map(([time, detail]) => (
+                  <div>
+                    <span>{time}</span>
+                    <p>{detail}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+            <div class="actions mt-4">
+              <a class="btn" href="/book/">Enquire about this package</a>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <p class="small mt-4">
+        Packages are priced per person in Kenyan Shillings. US dollar figures are approximate at 1
+        USD = KES 128. Accommodation, transport and bespoke branding are quoted separately.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="Who it's for"
+        title="Teams of every kind"
+        intro="Corporate teams, NGOs, institutions, schools, colleges, church groups and associations. The programme adapts to the group."
+        center
+      />
+      <div class="grid grid--3">
+        <article class="mini-card reveal">
+          <p class="micro gold">Corporate</p>
+          <h3 class="mt-2">Leadership & collaboration</h3>
+          <p class="mt-2">Mixed teams, problem-solving challenges and a closing moment that gives the day a shape.</p>
+        </article>
+        <article class="mini-card reveal reveal-delay-1">
+          <p class="micro gold">Institutions</p>
+          <h3 class="mt-2">Schools & colleges</h3>
+          <p class="mt-2">Structured outdoor activity with facilitation, meals and space for reflection.</p>
+        </article>
+        <article class="mini-card reveal reveal-delay-2">
+          <p class="micro gold">Community</p>
+          <h3 class="mt-2">Churches & associations</h3>
+          <p class="mt-2">A relaxed setting for groups that want to spend the day together well.</p>
+        </article>
+      </div>
+      <div class="actions mt-5" style="justify-content:center">
+        <a class="btn" href="/book/">Start planning</a>
+        <a class="btn btn--line" href="/stay/">Stay overnight</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--sand">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="Team building questions" center />
+      <FaqList items={teamFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand
+    image="teamhalf-3"
+    eyebrow="Team building"
+    title="Give the team a day worth talking about."
+    text="Tell us the group size, the outcome you want and the date. We will recommend a package and send a clear quote."
+    ctaLabel="Plan a team retreat"
+    ctaHref="/book/" imageAlt="Team building activities at Acacia Ranch" />
+</Base>

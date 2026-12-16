@@ -1,0 +1,254 @@
+{
+  "orig": {
+    "total": 26425,
+    "sections": [
+      {
+        "id": "home",
+        "cls": "hero",
+        "top": 0,
+        "h": 900,
+        "h2": null
+      },
+      {
+        "id": "welcome",
+        "cls": null,
+        "top": 900,
+        "h": 890,
+        "h2": "A sanctuary of tranquility & sophistication"
+      },
+      {
+        "id": null,
+        "cls": "quote",
+        "top": 1790,
+        "h": 272,
+        "h2": "Ol Jojori Ranch — Beyond Luxury. Beyond Expectations."
+      },
+      {
+        "id": "experience",
+        "cls": null,
+        "top": 2062,
+        "h": 880,
+        "h2": "A Destination Unlike Any Other"
+      },
+      {
+        "id": "suites",
+        "cls": null,
+        "top": 2942,
+        "h": 1990,
+        "h2": "Six Levels of Luxury"
+      },
+      {
+        "id": "birthdays",
+        "cls": "bday",
+        "top": 4931,
+        "h": 1411,
+        "h2": "Celebrate in Unforgettable Style"
+      },
+      {
+        "id": "anniversaries",
+        "cls": "anniv",
+        "top": 6342,
+        "h": 1480,
+        "h2": "Celebrate Your Love Story"
+      },
+      {
+        "id": "honeymoons",
+        "cls": "bday",
+        "top": 7823,
+        "h": 1495,
+        "h2": "Begin Forever in Laikipia"
+      },
+      {
+        "id": "sky",
+        "cls": "sky",
+        "top": 9318,
+        "h": 3112,
+        "h2": "Five Levels of Luxury. Five Extraordinary Arrivals."
+      },
+      {
+        "id": "transfers",
+        "cls": "bday road",
+        "top": 12430,
+        "h": 2965,
+        "h2": "Arrive in Style, Escorted in Comfort"
+      },
+      {
+        "id": "activities",
+        "cls": null,
+        "top": 15395,
+        "h": 5860,
+        "h2": "Adventure in the Mt. Kenya Region"
+      },
+      {
+        "id": "team",
+        "cls": "bday team",
+        "top": 21255,
+        "h": 1951,
+        "h2": "Team Building at Ol Jojori Ranch"
+      },
+      {
+        "id": null,
+        "cls": "moments",
+        "top": 23206,
+        "h": 629,
+        "h2": "Made for life's finest moments"
+      },
+      {
+        "id": "gallery",
+        "cls": null,
+        "top": 23835,
+        "h": 1534,
+        "h2": "Moments at Ol Jojori"
+      },
+      {
+        "id": "reserve",
+        "cls": "closing",
+        "top": 25369,
+        "h": 617,
+        "h2": "Your Private Escape Awaits."
+      }
+    ],
+    "heights": {
+      "home": 900,
+      "welcome": 890,
+      "experience": 880,
+      "suites": 1990,
+      "birthdays": 1411,
+      "anniversaries": 1480,
+      "honeymoons": 1495,
+      "sky": 3112,
+      "transfers": 2965,
+      "activities": 5860,
+      "team": 1951,
+      "moments": 629,
+      "gallery": 1534,
+      "reserve": 617
+    }
+  },
+  "local": {
+    "total": 26425,
+    "sections": [
+      {
+        "id": "home",
+        "cls": "hero",
+        "top": 0,
+        "h": 900,
+        "h2": null
+      },
+      {
+        "id": "welcome",
+        "cls": null,
+        "top": 900,
+        "h": 890,
+        "h2": "A sanctuary of tranquility & sophistication"
+      },
+      {
+        "id": null,
+        "cls": "quote",
+        "top": 1790,
+        "h": 272,
+        "h2": "Ol Jojori Ranch — Beyond Luxury. Beyond Expectations."
+      },
+      {
+        "id": "experience",
+        "cls": null,
+        "top": 2062,
+        "h": 880,
+        "h2": "A Destination Unlike Any Other"
+      },
+      {
+        "id": "suites",
+        "cls": null,
+        "top": 2942,
+        "h": 1990,
+        "h2": "Six Levels of Luxury"
+      },
+      {
+        "id": "birthdays",
+        "cls": "bday",
+        "top": 4931,
+        "h": 1411,
+        "h2": "Celebrate in Unforgettable Style"
+      },
+      {
+        "id": "anniversaries",
+        "cls": "anniv",
+        "top": 6342,
+        "h": 1480,
+        "h2": "Celebrate Your Love Story"
+      },
+      {
+        "id": "honeymoons",
+        "cls": "bday",
+        "top": 7823,
+        "h": 1495,
+        "h2": "Begin Forever in Laikipia"
+      },
+      {
+        "id": "sky",
+        "cls": "sky",
+        "top": 9318,
+        "h": 3112,
+        "h2": "Five Levels of Luxury. Five Extraordinary Arrivals."
+      },
+      {
+        "id": "transfers",
+        "cls": "bday road",
+        "top": 12430,
+        "h": 2965,
+        "h2": "Arrive in Style, Escorted in Comfort"
+      },
+      {
+        "id": "activities",
+        "cls": null,
+        "top": 15395,
+        "h": 5860,
+        "h2": "Adventure in the Mt. Kenya Region"
+      },
+      {
+        "id": "team",
+        "cls": "bday team",
+        "top": 21255,
+        "h": 1951,
+        "h2": "Team Building at Ol Jojori Ranch"
+      },
+      {
+        "id": null,
+        "cls": "moments",
+        "top": 23206,
+        "h": 629,
+        "h2": "Made for life's finest moments"
+      },
+      {
+        "id": "gallery",
+        "cls": null,
+        "top": 23835,
+        "h": 1534,
+        "h2": "Moments at Ol Jojori"
+      },
+      {
+        "id": "book",
+        "cls": "closing",
+        "top": 25369,
+        "h": 617,
+        "h2": "Your Private Escape Awaits."
+      }
+    ],
+    "heights": {
+      "home": 900,
+      "welcome": 890,
+      "experience": 880,
+      "suites": 1990,
+      "birthdays": 1411,
+      "anniversaries": 1480,
+      "honeymoons": 1495,
+      "sky": 3112,
+      "transfers": 2965,
+      "activities": 5860,
+      "team": 1951,
+      "moments": 629,
+      "gallery": 1534,
+      "book": 617
+    }
+  }
+}

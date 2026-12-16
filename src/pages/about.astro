@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import { site, trustPoints } from '../data/site';
+import { suites } from '../data/suites';
+import { experiences } from '../data/experiences';
+import { kes } from '../lib/format';
+
+const title = 'About Acacia Ranch | Laikipia, Kenya';
+const description =
+  'Acacia Ranch is a private luxury retreat in Naro Moru, Laikipia, near Mount Kenya. Six suites, curated experiences, celebrations and warm hospitality.';
+
+const from = Math.min(...suites.flatMap((suite) => suite.rates.map((rate) => rate.hb)));
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Acacia Ranch',
+  description,
+  mainEntity: { '@id': `${site.url}/#resort` },
+};
+---
+
+<Base title={title} description={description} image="/og/about.jpg" jsonLd={[aboutSchema]}>
+  <PageHero
+    eyebrow="About the ranch"
+    title="A place with space in it."
+    description="Acacia Ranch is a private retreat in Naro Moru, Laikipia County, on the high plateau north of Mount Kenya. It is built around privacy, landscape and the occasion."
+    image="suite-wide"
+    imageAlt="Suite with a stone fireplace and open bathtub at Acacia Ranch"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan your stay</a>
+      <a class="btn btn--ghost" href="/gallery/">See the ranch</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">The place</p>
+        <h2>Laikipia, at its own pace.</h2>
+        <p class="lead mt-3">
+          Laikipia is a working landscape of ranches, conservancies and highland farms. Days are
+          mild, evenings are cool, and the light is unusually generous — particularly in the early
+          morning, when Mount Kenya appears on the horizon.
+        </p>
+        <p>
+          Acacia sits within that landscape in Naro Moru. The ranch is quiet by design. There is
+          room between things: between suites, between activities, between one part of the day and
+          the next.
+        </p>
+        <p>
+          Guests come for a weekend away from Nairobi, a milestone celebration, a honeymoon, a
+          corporate retreat or a first introduction to the Mount Kenya region. The ranch adapts to
+          the reason rather than the other way round.
+        </p>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="giraffe-zebra" alt="Giraffe and zebra on the ranch" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">Wildlife encounters · Laikipia</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--sand">
+    <div class="container">
+      <div class="stats reveal">
+        {trustPoints.map((point) => (
+          <div>
+            <b>{point.value}</b>
+            <span>{point.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="What we care about"
+        title="Three ideas, held lightly"
+        intro="Not a manifesto — just the things that shape how the ranch is run."
+        center
+      />
+      <div class="grid grid--3">
+        <article class="mini-card reveal">
+          <p class="micro gold">Space</p>
+          <h3 class="mt-2">Room to breathe</h3>
+          <p class="mt-2">Generous suites, quiet corners and a landscape that does not need to be filled with activity.</p>
+        </article>
+        <article class="mini-card reveal reveal-delay-1">
+          <p class="micro gold">Craft</p>
+          <h3 class="mt-2">Considered, not fussy</h3>
+          <p class="mt-2">Natural materials, careful lighting, food that suits the place — luxury expressed through restraint.</p>
+        </article>
+        <article class="mini-card reveal reveal-delay-2">
+          <p class="micro gold">Occasion</p>
+          <h3 class="mt-2">The reason you came</h3>
+          <p class="mt-2">A birthday, an anniversary, a first trip or a team that needs a day out of the ordinary. The stay is built around it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container split split--reverse">
+      <div class="reveal">
+        <p class="eyebrow">The stay</p>
+        <h2>Six suites, one collection.</h2>
+        <p class="lead mt-3">
+          The Presidential Residence, Royal Grand Suite, Skyview Penthouse, Executive Mountain View,
+          Signature Luxury Suite and Deluxe Retreat Suite. Half board from {kes(from)} per night.
+        </p>
+        <p>
+          Each suite has its own character and configuration, from a quiet retreat for two to a
+          four-bedroom residence with a private indoor pool. Full board adds lunch and makes all
+          twelve kids' activities complimentary.
+        </p>
+        <div class="actions mt-4">
+          <a class="btn" href="/stay/">Explore the suites</a>
+          <a class="btn btn--line" href="/dining/">Dining & meal plans</a>
+        </div>
+      </div>
+      <div class="media-frame reveal reveal-delay-1">
+        <Photo name="s1-living" alt="Living room of the Presidential Residence" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="The days"
+        title="A suggested rhythm"
+        intro="Nothing is compulsory. This is simply how a good day at the ranch tends to unfold."
+      />
+      <div class="grid grid--3">
+        <article class="mini-card reveal">
+          <p class="micro gold">Morning</p>
+          <h3 class="mt-2">Slow start, early light</h3>
+          <p class="mt-2">Coffee on the deck, breakfast with the wildlife nearby, then a game drive or a walk before the day warms up.</p>
+        </article>
+        <article class="mini-card reveal reveal-delay-1">
+          <p class="micro gold">Afternoon</p>
+          <h3 class="mt-2">Choose your energy</h3>
+          <p class="mt-2">Archery, zip lining, a farm visit or a long lunch. A spa treatment or the pool if the morning was an early one.</p>
+        </article>
+        <article class="mini-card reveal reveal-delay-2">
+          <p class="micro gold">Evening</p>
+          <h3 class="mt-2">Fire and conversation</h3>
+          <p class="mt-2">Dinner wherever you would like it, then a bonfire under a sky with very little light pollution.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">At a glance</p>
+        <h2>The practical picture</h2>
+        <div class="fact-row mt-4" style="border-color:var(--line-light)">
+          <div><b>Naro Moru</b><span>Laikipia County</span></div>
+          <div><b>Mount Kenya</b><span>Region</span></div>
+          <div><b>{experiences.length}</b><span>Experiences</span></div>
+          <div><b>5</b><span>Helicopter levels</span></div>
+        </div>
+        <p class="mt-4">
+          The ranch is reached by road from Nairobi, by air via JKIA or Wilson Airport, or by
+          helicopter. Transfers, VIP road convoys and helicopter arrivals are arranged directly with
+          the ranch.
+        </p>
+        <div class="actions mt-4">
+          <a class="btn" href="/arrivals/">Plan your arrival</a>
+          <a class="btn btn--line" href="/journal/how-to-get-to-acacia-ranch/">Travel guide</a>
+        </div>
+      </div>
+      <div class="media-frame media-frame--wide reveal reveal-delay-1">
+        <Photo name="deck" alt="The deck at Acacia Ranch" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead
+        eyebrow="Keep reading"
+        title="From the journal"
+        intro="Practical guides to the landscape, the journey and the occasions worth planning for."
+        split
+      >
+        <a class="btn btn--line" href="/journal/">All articles</a>
+      </SectionHead>
+      <div class="grid grid--3">
+        <a class="mini-card" href="/journal/best-time-to-visit-laikipia/" style="text-decoration:none">
+          <p class="micro gold">Travel guide</p>
+          <h3 class="mt-2">The best time to visit Laikipia</h3>
+          <p class="mt-2">A season-by-season guide to weather, wildlife and the clearest mountain views.</p>
+        </a>
+        <a class="mini-card" href="/journal/how-to-get-to-acacia-ranch/" style="text-decoration:none">
+          <p class="micro gold">Plan your journey</p>
+          <h3 class="mt-2">How to get to Acacia Ranch</h3>
+          <p class="mt-2">By road, air or helicopter, with the details worth sending ahead.</p>
+        </a>
+        <a class="mini-card" href="/journal/luxury-honeymoon-in-kenya/" style="text-decoration:none">
+          <p class="micro gold">Celebrations</p>
+          <h3 class="mt-2">Planning a luxury honeymoon in Kenya</h3>
+          <p class="mt-2">Choosing the suite, pacing the days and building in one memorable evening.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    image="firepit-swing"
+    eyebrow="About the ranch"
+    title="Come and stay a while."
+    text="Tell us when you would like to come and what the occasion is. We will take it from there."
+    ctaLabel="Book your stay"
+    ctaHref="/book/" imageAlt="Fire pit and swing beside the pond at Acacia Ranch" />
+</Base>

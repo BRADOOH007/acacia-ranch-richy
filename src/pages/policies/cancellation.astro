@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site, contact } from '../../data/site';
+
+const title = 'Cancellation & Amendments | Acacia Ranch';
+const description =
+  'How to amend or cancel a stay at Acacia Ranch. The terms that apply to your dates and package are confirmed in your booking summary before payment.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Cancellation & Amendments',
+  url: `${site.url}/policies/cancellation/`,
+  mainEntity: { '@id': `${site.url}/#resort` },
+};
+---
+
+<Base title={title} description={description} image="/og/default.jpg" jsonLd={[schema]}>
+  <PageHero
+    eyebrow="Policies"
+    title="Cancellation & amendments."
+    description="Plans change. Tell us as early as you can and we will explain exactly what is possible for your booking."
+    image="privsafari-6"
+    imageAlt="Acacia Ranch, Laikipia"
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Cancellation', href: '/policies/cancellation/' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="policy-body">
+        <p class="micro">Last updated: November 2026</p>
+
+        <h2>The terms that apply to you</h2>
+        <p>
+          Cancellation and amendment terms depend on the dates, the suite and the arrangements in your
+          booking. The terms that apply to your stay are set out in your written booking summary
+          before payment. Please read them and ask us about anything that is unclear.
+        </p>
+
+        <h2>If you need to change your booking</h2>
+        <p>
+          Contact us as early as possible on WhatsApp or by phone. We will check availability and
+          explain whether the change is possible, and whether any rate difference applies. Amendments
+          are subject to availability.
+        </p>
+
+        <h2>If you need to cancel</h2>
+        <p>
+          Tell us as soon as you know. We will confirm the applicable terms from your booking summary
+          and explain the next steps in writing. Please do not rely on a verbal estimate of any refund;
+          wait for written confirmation.
+        </p>
+
+        <h2>Weather and operational changes</h2>
+        <p>
+          Some arrangements — helicopter flights, hot air balloon flights, outdoor experiences and
+          game drives — depend on weather and operational conditions. If an activity cannot run
+          safely, we will discuss an alternative time, an alternative arrangement or the applicable
+          terms with you.
+        </p>
+
+        <h2>Third-party arrangements</h2>
+        <p>
+          Transfers, helicopter operators, balloon operators and some experience providers set their
+          own cancellation conditions. Where that applies, we will tell you before you confirm.
+        </p>
+
+        <h2>How to reach us</h2>
+        <p>
+          Call or WhatsApp <a href={contact.phoneHref}>{site.phoneDisplay}</a>. For a written record,
+          follow up on the same WhatsApp thread used for your booking.
+        </p>
+        <p>
+          See also our <a href="/policies/terms/">terms of use & booking</a> and
+          <a href="/faq/">frequently asked questions</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

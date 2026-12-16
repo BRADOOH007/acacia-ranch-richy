@@ -1,0 +1,180 @@
+---
+import { site, contact } from '../data/site';
+
+interface Props {
+  subject?: string;
+  heading?: string;
+  note?: string;
+}
+
+const {
+  subject = 'A stay at Acacia Ranch',
+  heading,
+  note = 'This form opens WhatsApp with your details already written out. Nothing is sent until you press send there. Prefer to talk? Call us on ' +
+    site.phoneDisplay +
+    '.',
+} = Astro.props;
+---
+
+<form class="form" data-enquiry-form data-subject={subject} data-whatsapp={site.whatsapp}>
+  {heading && <h3 class="mb-0">{heading}</h3>}
+
+  <div class="form__row">
+    <label class="field">
+      <span>Your name *</span>
+      <input type="text" name="name" autocomplete="name" required placeholder="Full name" />
+    </label>
+    <label class="field">
+      <span>Phone / WhatsApp *</span>
+      <input type="tel" name="phone" autocomplete="tel" required placeholder="+254 …" />
+    </label>
+  </div>
+
+  <div class="form__row">
+    <label class="field">
+      <span>Email (optional)</span>
+      <input type="email" name="email" autocomplete="email" placeholder="you@example.com" />
+    </label>
+    <label class="field">
+      <span>Country of residence</span>
+      <input type="text" name="country" autocomplete="country-name" placeholder="Kenya" />
+    </label>
+  </div>
+
+  <div class="form__row">
+    <label class="field">
+      <span>Arrival date</span>
+      <input type="date" name="arrival" />
+    </label>
+    <label class="field">
+      <span>Departure date</span>
+      <input type="date" name="departure" />
+    </label>
+  </div>
+
+  <div class="form__row">
+    <label class="field">
+      <span>Adults</span>
+      <select name="adults">
+        <option value="1">1 adult</option>
+        <option value="2" selected>2 adults</option>
+        <option value="3">3 adults</option>
+        <option value="4">4 adults</option>
+        <option value="5">5 adults</option>
+        <option value="6">6 adults</option>
+        <option value="7">7 adults</option>
+        <option value="8">8 adults</option>
+        <option value="9+">9 or more</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Children</span>
+      <select name="children">
+        <option value="0" selected>No children</option>
+        <option value="1">1 child</option>
+        <option value="2">2 children</option>
+        <option value="3">3 children</option>
+        <option value="4+">4 or more</option>
+      </select>
+    </label>
+  </div>
+
+  <label class="field">
+    <span>What would you like to arrange?</span>
+    <select name="interest">
+      <option>A suite stay</option>
+      <option>A celebration — birthday, anniversary or honeymoon</option>
+      <option>An experience or activity</option>
+      <option>A game drive</option>
+      <option>Corporate team building</option>
+      <option>An arrival — helicopter, VIP road or transfer</option>
+      <option>A day visit or dining</option>
+      <option>Something else</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Tell us more</span>
+    <textarea
+      name="message"
+      placeholder="The occasion, preferred suite, dietary needs, flight details, or anything else we should know."
+    ></textarea>
+  </label>
+
+  <div class="actions">
+    <button class="btn" type="submit">Send enquiry on WhatsApp</button>
+    <a class="btn btn--line" href={contact.phoneHref}>Call {site.phoneDisplay}</a>
+  </div>
+
+  <p class="form__note">{note}</p>
+  <p class="form__status" data-status role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]');
+
+  const formatDate = (value: string) => {
+    if (!value) return '';
+    const date = new Date(`${value}T00:00:00`);
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  };
+
+  forms.forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const get = (key: string) => String(data.get(key) ?? '').trim();
+
+      const name = get('name');
+      const phone = get('phone');
+      if (!name || !phone) {
+        const status = form.querySelector<HTMLElement>('[data-status]');
+        if (status) {
+          status.textContent = 'Please add your name and phone number so we can reply.';
+          status.classList.add('show');
+        }
+        return;
+      }
+
+      const arrival = get('arrival');
+      const departure = get('departure');
+      const dateLine =
+        arrival || departure
+          ? `${formatDate(arrival) || 'Flexible'}${departure ? ` – ${formatDate(departure)}` : ''}`
+          : '';
+
+      const lines = [
+        'Hello Acacia Ranch,',
+        '',
+        `I would like to enquire about: ${form.dataset.subject ?? 'a stay'}.`,
+        '',
+        `Name: ${name}`,
+        `Phone / WhatsApp: ${phone}`,
+        get('email') ? `Email: ${get('email')}` : '',
+        get('country') ? `Country: ${get('country')}` : '',
+        dateLine ? `Dates: ${dateLine}` : '',
+        `Guests: ${get('adults')} adult(s), ${get('children')} child(ren)`,
+        `Interest: ${get('interest')}`,
+        get('message') ? `Notes: ${get('message')}` : '',
+        '',
+        'Kindly share availability, a recommendation and a quote. Thank you.',
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${form.dataset.whatsapp ?? '254754677223'}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+      const status = form.querySelector<HTMLElement>('[data-status]');
+      if (status) {
+        status.textContent = 'Opening WhatsApp with your enquiry — press send there to reach us.';
+        status.classList.add('show');
+      }
+
+      window.open(url, '_blank', 'noopener');
+      form.reset();
+    });
+  });
+</script>

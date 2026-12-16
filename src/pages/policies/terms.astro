@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site, contact } from '../../data/site';
+
+const title = 'Terms of Use & Booking | Acacia Ranch';
+const description =
+  'Terms for using the Acacia Ranch website and booking a stay: KES prices, WhatsApp confirmation, M-Pesa payment, and conditions for experiences and arrivals.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Terms of Use & Booking',
+  url: `${site.url}/policies/terms/`,
+  mainEntity: { '@id': `${site.url}/#resort` },
+};
+---
+
+<Base title={title} description={description} image="/og/default.jpg" jsonLd={[schema]}>
+  <PageHero
+    eyebrow="Policies"
+    title="Terms of use & booking."
+    description="The practical terms that apply when you use this website or book a stay at the ranch."
+    image="royal-6"
+    imageAlt="The Royal Grand Suite at Acacia Ranch"
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Terms', href: '/policies/terms/' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="policy-body">
+        <p class="micro">Last updated: November 2026</p>
+
+        <h2>About this website</h2>
+        <p>
+          This website is published by Acacia Ranch to share information about the ranch, its
+          suites, experiences, celebrations and arrivals. By using it, you agree to these terms.
+        </p>
+
+        <h2>Prices and availability</h2>
+        <ul>
+          <li>All prices are shown in Kenyan Shillings (KES).</li>
+          <li>US dollar figures are approximate, calculated at 1 USD = KES 128, and are for guidance only.</li>
+          <li>Prices and availability can change. The rate in your written booking summary is the rate that applies.</li>
+          <li>Rates are per night unless a different unit is stated.</li>
+          <li>Celebration packages, experiences, game drives, transfers, helicopter arrivals, conservancy fees and other extras are quoted separately unless expressly included.</li>
+        </ul>
+
+        <h2>Enquiries and bookings</h2>
+        <p>
+          Sending a form on this website or a message on WhatsApp is a request, not a confirmed
+          booking. This website does not take payments.
+        </p>
+        <p>
+          A booking is confirmed on WhatsApp once payment has been received and we have issued a
+          booking summary. The summary sets out the dates, suite, board basis, inclusions, total and
+          payment details. Please check it carefully and tell us promptly if anything is incorrect.
+        </p>
+
+        <h2>Payment</h2>
+        <p>
+          Payment is made by M-Pesa using the details shared with your booking summary. A 50% deposit
+          confirms the booking; the balance is due before arrival. Please do not send money to any other
+          number without confirming it with the ranch first.
+        </p>
+
+        <h2>Experiences, game drives and arrivals</h2>
+        <ul>
+          <li>Outdoor experiences depend on weather, safety and operational conditions.</li>
+          <li>Helicopter and light-aircraft arrangements are subject to weather, operational clearance and aircraft availability.</li>
+          <li>Where an activity cannot run, we will discuss an alternative time or arrangement with you.</li>
+          <li>Guests must follow safety briefings and instructor guidance at all times.</li>
+        </ul>
+
+        <h2>Cancellations and amendments</h2>
+        <p>
+          Cancellation and amendment terms are set out in your booking summary before payment. See
+          also our <a href="/policies/cancellation/">cancellation & amendments page</a>.
+        </p>
+
+        <h2>Guest conduct</h2>
+        <p>
+          Guests are asked to respect the ranch, the landscape, the wildlife, other guests and the
+          team. The ranch may decline or end a stay where behaviour is unsafe or seriously disruptive.
+        </p>
+
+        <h2>Personal belongings</h2>
+        <p>
+          Please take reasonable care of your belongings. Tell the team promptly about anything lost
+          or damaged so we can help.
+        </p>
+
+        <h2>Intellectual property</h2>
+        <p>
+          The text, photographs, branding and design of this website belong to Acacia Ranch or are
+          used with permission. Please do not reproduce them for commercial use without written
+          permission.
+        </p>
+
+        <h2>Liability</h2>
+        <p>
+          We take reasonable care in operating the ranch and publishing this website. To the extent
+          permitted by Kenyan law, we are not liable for indirect or consequential loss arising from
+          use of this website. Nothing in these terms limits liability that cannot lawfully be
+          limited.
+        </p>
+
+        <h2>Governing law</h2>
+        <p>These terms are governed by the laws of Kenya.</p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about these terms? Call or WhatsApp
+          <a href={contact.phoneHref}>{site.phoneDisplay}</a> or use the
+          <a href="/contact/">contact page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

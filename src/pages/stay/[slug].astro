@@ -1,0 +1,259 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import RateTable from '../../components/RateTable.astro';
+import SuiteCard from '../../components/SuiteCard.astro';
+import Gallery from '../../components/Gallery.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { suites, perks, mealPlans } from '../../data/suites';
+import type { Suite } from '../../data/suites';
+import { faqs } from '../../data/faqs';
+import { site } from '../../data/site';
+import { kes } from '../../lib/format';
+
+export function getStaticPaths() {
+  return suites.map((suite) => ({
+    params: { slug: suite.slug },
+    props: { suite },
+  }));
+}
+
+interface Props {
+  suite: Suite;
+}
+
+const { suite } = Astro.props;
+const related = suites.filter((item) => item.slug !== suite.slug).slice(0, 3);
+const lowest = Math.min(...suite.rates.map((rate) => rate.hb));
+const maxAdults = Math.max(...suite.rates.map((rate) => rate.adults));
+const canonical = new URL(Astro.url.pathname, site.url).href;
+
+const suiteFaqs = [faqs[2], faqs[3], faqs[8]];
+
+const galleryItems = suite.gallery.slice(0, 9).map((name, index) => ({
+  name,
+  alt: `${suite.name} — view ${index + 1}`,
+  caption: index === 0 ? suite.shortName : undefined,
+}));
+
+const roomSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HotelRoom',
+  name: suite.name,
+  description: suite.description,
+  url: canonical,
+  image: [`${site.url}/og/stay.jpg`],
+  occupancy: {
+    '@type': 'QuantitativeValue',
+    maxValue: maxAdults,
+  },
+  containedInPlace: { '@id': `${site.url}/#resort` },
+  offers: {
+    '@type': 'Offer',
+    price: lowest,
+    priceCurrency: 'KES',
+    availability: 'https://schema.org/InStock',
+    url: canonical,
+  },
+};
+---
+
+<Base
+  title={suite.seoTitle}
+  description={suite.seoDescription}
+  image="/og/stay.jpg"
+  imageAlt={suite.name}
+  jsonLd={[roomSchema]}
+>
+  <PageHero
+    eyebrow={`Level ${suite.level} · ${suite.className}`}
+    title={suite.name}
+    description={suite.summary}
+    image={suite.image}
+    imageAlt={suite.name}
+    position={suite.position}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Stay', href: '/stay/' },
+      { label: suite.shortName },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href={`/book/?suite=${suite.slug}`}>Book this suite</a>
+      <a class="btn btn--ghost" href="#rates">Rates & configurations</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">The suite</p>
+        <h2>{suite.shortName}</h2>
+        <p class="lead mt-3">{suite.intro}</p>
+        <p>{suite.description}</p>
+        <div class="fact-row mt-4">
+          <div><b>Level {suite.level}</b><span>{suite.className}</span></div>
+          <div><b>Up to {maxAdults}</b><span>Adults</span></div>
+          <div><b>{suite.rates.length}</b><span>{suite.rates.length > 1 ? 'Configurations' : 'Suite type'}</span></div>
+          <div><b>From {kes(lowest)}</b><span>Half board</span></div>
+        </div>
+        <ul class="check-list mt-4">
+          {suite.highlights.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="actions mt-4">
+          <a class="btn" href={`/book/?suite=${suite.slug}`}>Enquire</a>
+          <a class="btn btn--line" href="/contact/">Ask a question</a>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo
+            name={suite.gallery[1] ?? suite.image}
+            alt={`${suite.name} interior`}
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 1024px) 100vw, 48vw"
+          />
+        </div>
+        <p class="art__caption">{suite.shortName} · Acacia Ranch</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--sand">
+    <div class="container">
+      <SectionHead
+        eyebrow="Gallery"
+        title={`Inside the ${suite.shortName}`}
+        intro="A closer look at the rooms, bathrooms and living spaces. Tap any image to enlarge it."
+        split
+      >
+        <span class="tag">Level {suite.level}</span>
+      </SectionHead>
+      <Gallery items={galleryItems} />
+    </div>
+  </section>
+
+  <section class="section" id="rates">
+    <div class="container booking-layout">
+      <div>
+        <SectionHead eyebrow="Rates" title="Configurations & nightly rates" />
+        <RateTable suite={suite} />
+      </div>
+      <aside class="booking-aside reveal">
+        <h3>Plan your board</h3>
+        <p class="small mt-2">
+          Half board includes breakfast and a gourmet dinner. Full board adds a gourmet lunch, and
+          all twelve kids' activities are complimentary for Full Board guests.
+        </p>
+        <div class="mt-3">
+          {mealPlans.map((plan) => (
+            <div class="summary-row">
+              <span>{plan.name}</span>
+              <span>{plan.short}</span>
+            </div>
+          ))}
+        </div>
+        <p class="small mt-3">
+          Rates are per night and exclude celebration packages, experiences, game drives, transfers
+          and conservancy fees where applicable.
+        </p>
+        <a class="btn full mt-4" href={`/book/?suite=${suite.slug}`}>Check availability</a>
+        <p class="micro mt-3" style="text-align:center">Or call {site.phoneDisplay}</p>
+      </aside>
+    </div>
+  </section>
+
+  {suite.perks && (
+    <section class="section section--sand">
+      <div class="container split split--reverse">
+        <div class="reveal">
+          <p class="eyebrow">Included</p>
+          <h2>Every stay, considered.</h2>
+          <p class="lead mt-3">
+            This suite includes the ranch's signature experiences and amenities, so the days fill
+            themselves without extra arrangement.
+          </p>
+          <ul class="check-list check-list--2 mt-4">
+            {perks.map((perk) => <li>{perk}</li>)}
+          </ul>
+          <p class="small mt-4">
+            Inclusions are confirmed with your booking summary. Seasonal availability may affect
+            fruit picking and some outdoor experiences.
+          </p>
+        </div>
+        <div class="media-frame media-frame--tall reveal reveal-delay-1">
+          <Photo
+            name="firepit-swing"
+            alt="Fire pit and swing beside the pond at Acacia Ranch"
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 1024px) 100vw, 48vw"
+          />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="Also at the ranch"
+        title="Add to the stay"
+        intro="Celebrations, experiences and arrivals are arranged separately, so the suite stays exactly as you want it."
+      />
+      <div class="grid grid--3">
+        <article class="mini-card reveal">
+          <p class="micro gold">Celebrate</p>
+          <h3 class="mt-2">Birthdays, anniversaries, honeymoons</h3>
+          <p class="mt-2">Private dining, florals, cake, music and photography, from KES 15,000.</p>
+          <div class="actions mt-3"><a class="link-arrow" href="/celebrations/">Celebrations</a></div>
+        </article>
+        <article class="mini-card reveal reveal-delay-1">
+          <p class="micro gold">Explore</p>
+          <h3 class="mt-2">Experiences & game drives</h3>
+          <p class="mt-2">Sunrise balloon flights, night ATV trails, horse riding and guided wildlife drives.</p>
+          <div class="actions mt-3"><a class="link-arrow" href="/experiences/">Experiences</a></div>
+        </article>
+        <article class="mini-card reveal reveal-delay-2">
+          <p class="micro gold">Arrive</p>
+          <h3 class="mt-2">Helicopter & VIP road arrivals</h3>
+          <p class="mt-2">Five helicopter levels and four chauffeured convoys, coordinated to your flight.</p>
+          <div class="actions mt-3"><a class="link-arrow" href="/arrivals/">Arrivals</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight">
+    <div class="container">
+      <SectionHead eyebrow="Keep looking" title="Other suites" split>
+        <a class="btn btn--line" href="/stay/">All suites & rates</a>
+      </SectionHead>
+      <div class="card-grid">
+        {related.map((item, index) => (
+          <SuiteCard suite={item} delay={Math.min(index + 1, 3)} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="Before you book" center />
+      <FaqList items={suiteFaqs} openFirst />
+      <div class="actions mt-4" style="justify-content:center">
+        <a class="btn btn--line" href="/faq/">All frequently asked questions</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    image={suite.gallery[2] ?? suite.image}
+    eyebrow={suite.shortName}
+    title="Make it your address in Laikipia."
+    text={`Send us your dates and we will confirm availability for the ${suite.shortName}, with a clear half board or full board quote.`}
+    ctaLabel="Book this suite"
+    ctaHref={`/book/?suite=${suite.slug}`} imageAlt={`${suite.shortName} at Acacia Ranch`} />
+</Base>

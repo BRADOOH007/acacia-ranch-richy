@@ -1,0 +1,4 @@
+Sitemap: https://acaciaranch.co.ke/sitemap-index.xml
+
+User-agent: *
+Allow: /

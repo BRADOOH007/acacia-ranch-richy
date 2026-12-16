@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { helicopterPackages, roadPackages, transferPackages } from '../../data/arrivals';
+import { kes } from '../../lib/format';
+
+const title = 'Arrivals & Transfers | Acacia Ranch, Laikipia';
+const description =
+  'Arrive at Acacia Ranch by helicopter, VIP convoy or transfer. Helicopters from KES 357,000, VIP roads from KES 65,000, shared transfers from KES 6,000 pp.';
+
+const heliFrom = Math.min(...helicopterPackages.map((pkg) => pkg.price));
+const roadFrom = Math.min(...roadPackages.map((pkg) => pkg.price));
+
+const arrivalSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Arrival services at Acacia Ranch',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Helicopter arrivals',
+      url: 'https://acaciaranch.co.ke/arrivals/helicopter/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'VIP road arrivals',
+      url: 'https://acaciaranch.co.ke/arrivals/vip-road/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Tourist transfers',
+      url: 'https://acaciaranch.co.ke/arrivals/transfers/',
+    },
+  ],
+};
+---
+
+<Base title={title} description={description} image="/og/arrivals.jpg" jsonLd={[arrivalSchema]}>
+  <PageHero
+    eyebrow="Arrivals & transfers"
+    title="Arrive as if the holiday has already begun."
+    description="Five levels of helicopter arrival, four chauffeured road convoys and private or shared transfers from Nairobi, JKIA and Wilson Airport."
+    image="romsky-1"
+    imageAlt="Helicopter arrival above the Laikipia landscape"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Arrivals', href: '/arrivals/' }]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan your arrival</a>
+      <a class="btn btn--ghost" href="#collections">Compare arrivals</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">The first impression</p>
+        <h2>The journey is part of the stay.</h2>
+        <p class="lead mt-3">
+          However you arrive — by air, by road or by helicopter — the last part of the journey
+          should feel considered. We coordinate around your flight, your luggage and the occasion.
+        </p>
+        <p>
+          The Signature Sky Collection offers five helicopter arrivals, from an intimate flight for
+          two to a presidential arrival with a ceremonial welcome. VIP road arrivals pair luxury
+          vehicles with licensed security escorts. Tourist transfers keep things simple and
+          comfortable.
+        </p>
+        <div class="fact-row mt-4">
+          <div><b>5</b><span>Helicopter levels</span></div>
+          <div><b>4</b><span>VIP road convoys</span></div>
+          <div><b>2</b><span>Transfer options</span></div>
+          <div><b>From {kes(heliFrom)}</b><span>Helicopter</span></div>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="prestsky-2" alt="Helicopter on the ground at Acacia Ranch" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">The Signature Sky Collection</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="collections">
+    <div class="container">
+      <SectionHead
+        eyebrow="Collections"
+        title="Three ways to arrive"
+        intro="Choose by time, privacy and theatre. Every option is coordinated to your flight and confirmed in your booking summary."
+        center
+      />
+
+      <div class="grid grid--3">
+        <a class="exp-card" href="/arrivals/helicopter/" style="text-decoration:none">
+          <Photo name="romsky-2" alt="Helicopter above Laikipia" widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 33vw" />
+          <div class="exp-card__body">
+            <p class="micro">The Signature Sky Collection</p>
+            <h3>Helicopter arrivals</h3>
+            <p>Five levels, from {kes(heliFrom)} per flight. Scenic routing, red-carpet receptions and photography.</p>
+          </div>
+        </a>
+        <a class="exp-card" href="/arrivals/vip-road/" style="text-decoration:none">
+          <Photo name="royalroad-1" alt="VIP road convoy vehicle" widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 33vw" />
+          <div class="exp-card__body">
+            <p class="micro">VIP road</p>
+            <h3>Chauffeured convoys</h3>
+            <p>Mercedes-Benz and Range Rover arrivals with security escorts, from {kes(roadFrom)} per trip.</p>
+          </div>
+        </a>
+        <a class="exp-card" href="/arrivals/transfers/" style="text-decoration:none">
+          <Photo name="scenic-1" alt="Tourist transfer vehicle in Kenya" widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 33vw" />
+          <div class="exp-card__body">
+            <p class="micro">Transfers</p>
+            <h3>Private & shared transfers</h3>
+            <p>From Nairobi, JKIA, Wilson Airport or Nanyuki. Shared from KES 6,000 per person.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="reveal">
+        <p class="eyebrow">Planning</p>
+        <h2>What we need from you</h2>
+        <p class="lead mt-3">
+          Arrivals work best when we know the shape of your journey. Send us these details with your
+          enquiry and we will build the arrival around them.
+        </p>
+        <ul class="check-list mt-3">
+          <li>Arrival date and time</li>
+          <li>Flight number and airport</li>
+          <li>Number of guests and pieces of luggage</li>
+          <li>Whether you prefer helicopter, VIP road or a transfer</li>
+          <li>Any celebration, welcome or photography request</li>
+        </ul>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Share your details</a>
+          <a class="btn btn--line" href="/contact/">Contact us</a>
+        </div>
+      </div>
+      <div class="media-frame media-frame--wide reveal reveal-delay-1">
+        <Photo name="presroad-1" alt="Presidential convoy arrival vehicle" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--sand">
+    <div class="container">
+      <SectionHead
+        eyebrow="At a glance"
+        title="Helicopter levels"
+        intro="Aircraft, capacity and price per flight. All flights are subject to weather and operational clearance."
+        split
+      >
+        <a class="btn btn--line" href="/arrivals/helicopter/">Helicopter arrivals</a>
+      </SectionHead>
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Aircraft</th>
+              <th scope="col">Capacity</th>
+              <th scope="col" class="num">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {helicopterPackages.map((pkg) => (
+              <tr>
+                <td>
+                  {pkg.name}
+                  <small>{pkg.level}</small>
+                </td>
+                <td>{pkg.aircraft}</td>
+                <td>Up to {pkg.max} guests</td>
+                <td class="num">{kes(pkg.price)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    image="execsky-2"
+    eyebrow="Arrivals"
+    title="Start the stay before you land."
+    text="Send us your flight details and the arrival you have in mind. We will confirm availability, timing and a clear quote on WhatsApp."
+    ctaLabel="Plan your arrival"
+    ctaHref="/book/" imageAlt="Helicopter above the Kenyan landscape" />
+</Base>

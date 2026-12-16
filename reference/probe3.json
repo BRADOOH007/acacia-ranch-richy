@@ -1,0 +1,826 @@
+{
+  "orig": {
+    "teamKids": [
+      {
+        "tag": "DIV",
+        "cls": "eyebrow",
+        "text": "Corporate Team Building Packages 2026/2027",
+        "h": 21,
+        "w": 720,
+        "fs": "12.16px",
+        "lh": "21.28px",
+        "mt": "0px",
+        "mb": "0px",
+        "pad": "0px"
+      },
+      {
+        "tag": "H2",
+        "cls": "",
+        "text": "Team Building at Ol Jojori Ranch",
+        "h": 56,
+        "w": 720,
+        "fs": "51.2px",
+        "lh": "56.32px",
+        "mt": "12px",
+        "mb": "0px",
+        "pad": "0px"
+      },
+      {
+        "tag": "DIV",
+        "cls": "motto",
+        "text": "Bond • Engage • Motivate • Achieve",
+        "h": 39,
+        "w": 720,
+        "fs": "22.4px",
+        "lh": "39.2px",
+        "mt": "6px",
+        "mb": "0px",
+        "pad": "0px"
+      },
+      {
+        "tag": "P",
+        "cls": "",
+        "text": "Experience corporate team building at Ol Jojori Ranch, where",
+        "h": 84,
+        "w": 720,
+        "fs": "16px",
+        "lh": "28px",
+        "mt": "16px",
+        "mb": "0px",
+        "pad": "0px"
+      }
+    ],
+    "closeKids": [
+      {
+        "tag": "DIV",
+        "cls": "eyebrow",
+        "text": "Ol Jojori Ranch",
+        "h": 21,
+        "w": 1144,
+        "fs": "12.16px",
+        "lh": "21.28px",
+        "mt": "0px",
+        "mb": "0px",
+        "pad": "0px"
+      },
+      {
+        "tag": "H2",
+        "cls": "",
+        "text": "Your Private Escape Awaits.",
+        "h": 81,
+        "w": 1144,
+        "fs": "73.6px",
+        "lh": "80.96px",
+        "mt": "14px",
+        "mb": "18px",
+        "pad": "0px"
+      },
+      {
+        "tag": "P",
+        "cls": "",
+        "text": "Beyond Luxury. Beyond Expectations. Begin planning your stay",
+        "h": 56,
+        "w": 560,
+        "fs": "16px",
+        "lh": "28px",
+        "mt": "0px",
+        "mb": "38px",
+        "pad": "0px"
+      },
+      {
+        "tag": "A",
+        "cls": "btn book",
+        "text": "Reserve Your Stay",
+        "h": 49,
+        "w": 206,
+        "fs": "12.16px",
+        "lh": "21.28px",
+        "mt": "0px",
+        "mb": "0px",
+        "pad": "13px 28px"
+      }
+    ],
+    "closeWrap": {
+      "h": 277,
+      "w": 1200,
+      "fs": "16px",
+      "lh": "28px",
+      "mt": "0px",
+      "mb": "0px",
+      "pad": "0px 28px"
+    },
+    "acts": [
+      {
+        "h": 320,
+        "name": "Farm Visit Experience",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 49,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Horse Riding",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Archery",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Scenic Photography Experience",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Bonfire Chill Setup",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Zip Lining",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Paintball",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Shooting Range Experience",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Bush Picnic",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      }
+    ],
+    "teamCards": [
+      {
+        "h": 1300
+      },
+      {
+        "h": 1300
+      },
+      {
+        "h": 1300
+      }
+    ],
+    "closing": {
+      "h": 617,
+      "w": 1440,
+      "fs": "16px",
+      "lh": "28px",
+      "mt": "0px",
+      "mb": "0px",
+      "pad": "170px 0px"
+    }
+  },
+  "local": {
+    "teamKids": [
+      {
+        "tag": "DIV",
+        "cls": "eyebrow",
+        "text": "Corporate Team Building Packages 2026/2027",
+        "h": 21,
+        "w": 720,
+        "fs": "12.16px",
+        "lh": "21.28px",
+        "mt": "0px",
+        "mb": "0px",
+        "pad": "0px"
+      },
+      {
+        "tag": "H2",
+        "cls": "",
+        "text": "Team Building at Ol Jojori Ranch",
+        "h": 56,
+        "w": 720,
+        "fs": "51.2px",
+        "lh": "56.32px",
+        "mt": "12px",
+        "mb": "0px",
+        "pad": "0px"
+      },
+      {
+        "tag": "DIV",
+        "cls": "motto",
+        "text": "Bond • Engage • Motivate • Achieve",
+        "h": 39,
+        "w": 720,
+        "fs": "22.4px",
+        "lh": "39.2px",
+        "mt": "6px",
+        "mb": "0px",
+        "pad": "0px"
+      },
+      {
+        "tag": "P",
+        "cls": "",
+        "text": "Experience corporate team building at Ol Jojori Ranch, where",
+        "h": 70,
+        "w": 720,
+        "fs": "13.3333px",
+        "lh": "23.3333px",
+        "mt": "16px",
+        "mb": "0px",
+        "pad": "0px"
+      }
+    ],
+    "closeKids": [
+      {
+        "tag": "DIV",
+        "cls": "eyebrow",
+        "text": "Ol Jojori Ranch",
+        "h": 21,
+        "w": 1144,
+        "fs": "12.16px",
+        "lh": "21.28px",
+        "mt": "0px",
+        "mb": "0px",
+        "pad": "0px"
+      },
+      {
+        "tag": "H2",
+        "cls": "",
+        "text": "Your Private Escape Awaits.",
+        "h": 81,
+        "w": 1144,
+        "fs": "73.6px",
+        "lh": "80.96px",
+        "mt": "14px",
+        "mb": "18px",
+        "pad": "0px"
+      },
+      {
+        "tag": "P",
+        "cls": "",
+        "text": "Beyond Luxury. Beyond Expectations. Begin planning your stay",
+        "h": 23,
+        "w": 560,
+        "fs": "13.3333px",
+        "lh": "23.3333px",
+        "mt": "0px",
+        "mb": "38px",
+        "pad": "0px"
+      },
+      {
+        "tag": "A",
+        "cls": "btn book",
+        "text": "Book Your Stay",
+        "h": 49,
+        "w": 185,
+        "fs": "12.16px",
+        "lh": "21.28px",
+        "mt": "0px",
+        "mb": "0px",
+        "pad": "13px 28px"
+      }
+    ],
+    "closeWrap": {
+      "h": 245,
+      "w": 1200,
+      "fs": "13.3333px",
+      "lh": "23.3333px",
+      "mt": "0px",
+      "mb": "0px",
+      "pad": "0px 28px"
+    },
+    "acts": [
+      {
+        "h": 320,
+        "name": "Farm Visit Experience",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 49,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Horse Riding",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Archery",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Scenic Photography Experience",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Bonfire Chill Setup",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Zip Lining",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Paintball",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Shooting Range Experience",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      },
+      {
+        "h": 320,
+        "name": "Bush Picnic",
+        "abg": {
+          "h": 320,
+          "w": 368,
+          "fs": "16px",
+          "lh": "28px",
+          "mt": "0px",
+          "mb": "0px",
+          "pad": "0px"
+        },
+        "p": {
+          "h": 25,
+          "w": 316,
+          "fs": "14.08px",
+          "lh": "24.64px",
+          "mt": "8px",
+          "mb": "16px",
+          "pad": "0px"
+        },
+        "h4": {
+          "h": 42,
+          "w": 316,
+          "fs": "24px",
+          "lh": "42px",
+          "mt": "0px",
+          "mb": "4px",
+          "pad": "0px"
+        }
+      }
+    ],
+    "teamCards": [
+      {
+        "h": 1280
+      },
+      {
+        "h": 1280
+      },
+      {
+        "h": 1280
+      }
+    ],
+    "closing": {
+      "h": 585,
+      "w": 1440,
+      "fs": "13.3333px",
+      "lh": "23.3333px",
+      "mt": "0px",
+      "mb": "0px",
+      "pad": "170px 0px"
+    }
+  }
+}

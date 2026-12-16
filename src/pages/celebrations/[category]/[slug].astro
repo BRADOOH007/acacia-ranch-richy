@@ -1,0 +1,209 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import PackageCard from '../../../components/PackageCard.astro';
+import Gallery from '../../../components/Gallery.astro';
+import FaqList from '../../../components/FaqList.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import Photo from '../../../components/Photo.astro';
+import {
+  celebrationCategories,
+  celebrationPackages,
+  type CelebrationPackage,
+} from '../../../data/celebrations';
+import type { Faq } from '../../../data/faqs';
+import { site } from '../../../data/site';
+import { kes, usd } from '../../../lib/format';
+
+export function getStaticPaths() {
+  return celebrationPackages.map((pkg) => ({
+    params: { category: pkg.category, slug: pkg.slug },
+    props: { pkg },
+  }));
+}
+
+interface Props {
+  pkg: CelebrationPackage;
+}
+
+const { pkg } = Astro.props;
+const category = celebrationCategories.find((item) => item.slug === pkg.category)!;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const siblings = celebrationPackages
+  .filter((item) => item.category === pkg.category && item.slug !== pkg.slug)
+  .slice(0, 2);
+
+const galleryItems = pkg.gallery.map((name, index) => ({
+  name,
+  alt: `${pkg.name} — view ${index + 1}`,
+  caption: index === 0 ? pkg.name : undefined,
+}));
+
+const packageFaqs: Faq[] = [
+  {
+    q: `Is the ${pkg.name} added to a suite booking?`,
+    a: 'Yes. Celebration packages are arranged alongside a suite stay. You can pair this package with any of the six suites, and we will confirm the full arrangement in one booking summary.',
+  },
+  {
+    q: 'Can the package be tailored?',
+    a: 'Yes. Menus, flowers, music, timings and photography can be adjusted with advance notice. Tell us what matters to the person being celebrated and we will work around it.',
+  },
+  {
+    q: 'How many guests can join?',
+    a: `This package is arranged for ${pkg.guests.toLowerCase()}. If you would like to include more guests, tell us the number and we will quote the addition before you book.`,
+  },
+];
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: pkg.name,
+  description: pkg.summary,
+  image: [`${site.url}/og/celebrations.jpg`],
+  brand: { '@type': 'Brand', name: site.name },
+  category: `${category.name} package`,
+  url: canonical,
+  offers: {
+    '@type': 'Offer',
+    price: pkg.price,
+    priceCurrency: 'KES',
+    availability: 'https://schema.org/InStock',
+    url: canonical,
+  },
+};
+---
+
+<Base
+  title={pkg.seoTitle}
+  description={pkg.seoDescription}
+  image="/og/celebrations.jpg"
+  imageAlt={pkg.name}
+  jsonLd={[productSchema]}
+>
+  <PageHero
+    eyebrow={`${category.name} · ${pkg.badge ?? 'Package'}`}
+    title={pkg.name}
+    description={pkg.tag}
+    image={pkg.image}
+    imageAlt={pkg.name}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Celebrations', href: '/celebrations/' },
+      { label: category.name, href: `/celebrations/${category.slug}/` },
+      { label: pkg.name },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Add to my stay</a>
+      <a class="btn btn--ghost" href="#included">What's included</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">{category.eyebrow}</p>
+        <h2>{pkg.name}</h2>
+        <p class="lead mt-3">{pkg.intro}</p>
+        <div class="fact-row mt-4">
+          <div><b>{kes(pkg.price)}</b><span>{usd(pkg.price)}</span></div>
+          <div><b>{pkg.guests}</b><span>Guests</span></div>
+          <div><b>{pkg.items.length}</b><span>Inclusions</span></div>
+        </div>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Enquire about this package</a>
+          <a class="btn btn--line" href={`/celebrations/${category.slug}/`}>All {category.name.toLowerCase()}</a>
+        </div>
+        <p class="small mt-3">
+          Package price is per celebration and excludes suite accommodation, meals, experiences and
+          transfers, which are quoted with your stay.
+        </p>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name={pkg.gallery[1] ?? pkg.image} alt={`${pkg.name} styling detail`} widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">{pkg.name} · Acacia Ranch</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="included">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">Included</p>
+        <h2>What the package covers</h2>
+        <ul class="check-list mt-3">
+          {pkg.items.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="note-box mt-4">
+          <strong>Also to arrange:</strong> a suite, your board basis, any experiences and your
+          arrival. We can put the whole stay into one summary.
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="media-frame">
+          <Photo name={pkg.gallery[2] ?? pkg.image} alt={`${pkg.name} setting`} widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="Gallery" title="The setting, styled" split>
+        <span class="tag">{pkg.badge ?? category.name}</span>
+      </SectionHead>
+      <Gallery items={galleryItems} />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead eyebrow="How it works" title="From enquiry to evening" center />
+      <ol class="steps" style="max-width:720px;margin-inline:auto">
+        <li>
+          <h3>Share the date and occasion</h3>
+          <p>Tell us who is being celebrated, how many guests and anything they love.</p>
+        </li>
+        <li>
+          <h3>Choose the suite and confirm</h3>
+          <p>We pair the package with the right suite and send one clear booking summary.</p>
+        </li>
+        <li>
+          <h3>Arrive to it already done</h3>
+          <p>Styling, cake, table and timing are handled before you arrive. You simply enjoy the evening.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHead eyebrow="Also in this collection" title={`More ${category.name.toLowerCase()} packages`} split>
+        <a class="btn btn--line" href={`/celebrations/${category.slug}/`}>View all</a>
+      </SectionHead>
+      <div class="grid grid--2">
+        {siblings.map((item, index) => (
+          <PackageCard pkg={item} delay={Math.min(index + 1, 3)} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="Package questions" center />
+      <FaqList items={packageFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand
+    image={pkg.gallery[0]}
+    eyebrow={pkg.name}
+    title="Let us arrange the evening."
+    text="Send us the date, the guests and the occasion. We will confirm availability and include the package in your stay."
+    ctaLabel="Start planning"
+    ctaHref="/book/" imageAlt={`${pkg.name} celebration at Acacia Ranch`} />
+</Base>

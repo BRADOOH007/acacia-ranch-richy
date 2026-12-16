@@ -1,0 +1,1222 @@
+---
+import Ranch from '../layouts/Ranch.astro';
+import Photo from '../components/Photo.astro';
+import { suites } from '../data/suites';
+import { celebrationPackages, packagesByCategory } from '../data/celebrations';
+import { helicopterPackages, roadPackages, transferPackages } from '../data/arrivals';
+import { experiences, gameDrives, kidsActivities, kidsActivitiesTotal } from '../data/experiences';
+import { kes, usd } from '../lib/format';
+import { site } from '../data/site';
+
+const title = 'Acacia Ranch | Luxury Retreat in Laikipia, Kenya';
+const description =
+  'Acacia Ranch, Naro Moru: six luxury suites, Jacuzzis, Mount Kenya views, wildlife, celebrations, team building and helicopter arrivals.';
+
+const birthdayPackages = packagesByCategory('birthdays');
+const anniversaryPackages = packagesByCategory('anniversaries');
+const honeymoonPackages = packagesByCategory('honeymoons');
+
+const nightAtv = experiences.find((item) => item.slug === 'night-atv-drive')!;
+const balloon = experiences.find((item) => item.slug === 'hot-air-balloon')!;
+
+const activityCards = [
+  {
+    name: 'Quad Bike Riding',
+    image: 'nightatv-1',
+    alt: 'Quad bike riding on the night trail at Acacia Ranch',
+    lvl: 'Adventure · Quad Bikes',
+    cls: 'Guided',
+    summary: 'Two people sharing one bike for KES 10,000, or each rider on their own bike for KES 20,000.',
+    priceSmall: 'For two riders on one bike',
+    priceBig: 'KES 10,000',
+    priceSpan: 'KES 20,000 per bike for separate bikes',
+    packages: [
+      { name: 'Standard', price: 'KES 10,000', features: 'Self-guided trail, safety briefing, use of quad bike' },
+      { name: 'Premium', price: 'KES 15,000', features: 'Guided trail with route planning, safety briefing, use of quad bike, after-party access' },
+    ],
+    process: [
+      'The experience runs on Saturday nights.',
+      'Arrive from 6:00 pm for registration and briefing.',
+      'The guided trail runs from 7:00 pm to 9:00 pm.',
+      'The after-party continues from 9:00 pm.',
+      'Advance booking is recommended, especially for groups.',
+    ],
+    href: '/experiences/night-atv-drive/',
+    bookHref: '/book/?experience=night-atv-drive',
+  },
+  {
+    name: 'Horse Riding for Couples',
+    image: 'horse-1',
+    alt: 'Horse riding for couples at Acacia Ranch',
+    lvl: 'Adventure · Equestrian',
+    cls: 'Guided',
+    summary: 'A romantic 30-minute ride through the ranch, with the mountain and plains opening around you.',
+    priceSmall: 'Per person · 30 minutes',
+    priceBig: 'KES 8,500',
+    priceSpan: 'Premium guided ride with champagne toast',
+    process: [
+      'Personalized horse matching to rider experience.',
+      '30-minute guided ride through ranch grounds.',
+      'Champagne toast and photos at conclusion.',
+      'Closed-toe shoes required.',
+      'Subject to availability and weather.',
+    ],
+    href: '/experiences/horse-riding/',
+    bookHref: '/book/?experience=horse-riding',
+  },
+  {
+    name: 'Horse Riding for Couples',
+    image: 'horse-1',
+    alt: 'Horse riding for couples at Acacia Ranch',
+    lvl: 'Adventure · Equestrian',
+    cls: 'Guided',
+    summary: 'A romantic 30-minute ride through the ranch, with the mountain and plains opening around you.',
+    priceSmall: 'Per person · 30 minutes',
+    priceBig: 'KES 8,500',
+    priceSpan: 'Premium guided ride with champagne toast',
+    packages: [
+      { name: 'Standard', price: 'KES 8,500', features: '30-minute guided ride, horse matching, photos' },
+      { name: 'Premium', price: 'KES 12,000', features: '30-minute guided ride, champagne toast, professional photos, horse grooming' },
+    ],
+    process: [
+      'Personalized horse matching to rider experience.',
+      '30-minute guided ride through ranch grounds.',
+      'Champagne toast and photos at conclusion.',
+      'Closed-toe shoes required.',
+      'Subject to availability and weather.',
+    ],
+    href: '/experiences/horse-riding/',
+    bookHref: '/book/?experience=horse-riding',
+  },
+  {
+    name: 'Archery for Couples',
+    image: 'zip-1',
+    alt: 'Zip lining for two at Acacia Ranch',
+    lvl: 'Adrenaline · Premium',
+    cls: 'Premium',
+    summary: 'A supervised zip line over the ranch for two, with full safety briefing.',
+    priceSmall: 'Premium ride',
+    priceBig: 'KES 4,500',
+    priceSpan: 'Includes premium safety gear, video recording, and refreshments',
+    process: [
+      'Video recording of your flight from launch to landing.',
+      'Premium safety harness with additional backup systems.',
+      'Refreshments and towel service included.',
+      'Professional photographer on standby.',
+      'Subject to weather and operational availability.',
+    ],
+    href: '/experiences/zip-lining/',
+    bookHref: '/book/?experience=zip-lining',
+  },
+  {
+    name: 'Private Jacuzzi for Two',
+    image: 'jacuzzi',
+    alt: 'Private jacuzzi for couples at Acacia Ranch',
+    lvl: 'Relaxation · Premium',
+    cls: 'Premium Suite',
+    summary: 'Private Jacuzzi soak designed for two guests.',
+    priceSmall: 'Per 30-minute session',
+    priceBig: 'KES 12,000',
+    priceSpan: 'Exclusive Jacuzzi experience with premium salts and aromatics',
+    process: [
+      'Private Jacuzzi access by request only.',
+      '30-minute premium soak with imported Epsom salts.',
+      'Aromatherapy essentials and champagne service.',
+      'Available for suite guests and day-pass visitors.',
+      'Advance booking required, subject to availability.',
+    ],
+    href: '/stay/',
+    bookHref: '/book/',
+  },
+  {
+    name: 'Helicopter Arrival for Two',
+    image: 'prestsky-1',
+    alt: 'Helicopter arrival for two at Acacia Ranch',
+    lvl: 'Arrival',
+    cls: 'Sky Collection',
+    summary: 'Luxury helicopter arrival for two, from Robinson R44 to Airbus H145.',
+    priceSmall: 'Per flight · from',
+    priceBig: 'KES 357,000',
+    priceSpan: 'Scenic Mount Kenya routing included',
+    process: [
+      'Scenic Mount Kenya routing included.',
+      'From a Robinson R44 flight for two to an Airbus H145 presidential arrival.',
+    ],
+    href: '/arrivals/helicopter/',
+    bookHref: '/book/',
+  },
+  {
+    name: 'Hot Air Balloon for Two',
+    image: 'balloon-1',
+    alt: 'Hot air balloon for two at Acacia Ranch',
+    lvl: 'Signature · Sunrise',
+    cls: 'Signature',
+    summary: 'A sunrise flight above Mount Kenya and the Laikipia landscape for two, with celebration toast.',
+    priceSmall: 'Adults (12 years & above)',
+    priceBig: 'KES 30,000',
+    priceSpan: 'Children (6–11) KES 10,000 per child',
+    process: [
+      'Adults are 12 years and above; children are 6–11 years.',
+      'Flights operate early morning, weather permitting.',
+      'The experience is subject to suitable weather conditions.',
+      'Book ahead and allow flexibility for the flight window.',
+    ],
+    href: '/experiences/hot-air-balloon/',
+    bookHref: '/book/?experience=hot-air-balloon',
+  },
+  {
+    name: 'Private Full-Day Game Drive for Couples',
+    image: 'gamedrive-1',
+    alt: 'Private game drive for couples at Acacia Ranch',
+    lvl: 'Safari · Premium',
+    cls: 'Premium',
+    summary: 'Full-day wildlife viewing for two, with gourmet picnic lunch.',
+    priceSmall: 'Premium vehicle · up to 6 guests',
+    priceBig: 'KES 65,000',
+    priceSpan: 'Includes gourmet picnic lunch, premium beverages, and wildlife photography session',
+    process: [
+      'Dedicated 4x4 safari vehicle with pop-up roof.',
+      'Highly experienced guide with tracker.',
+      'Gourmet picnic lunch with wine pairing.',
+      'Professional wildlife photography session (50 edited images).',
+      'Conservancy fees included.',
+      'Subject to wildlife activity and weather.',
+    ],
+    href: '/experiences/game-drives/',
+    bookHref: '/book/?game-drive=private-full-day',
+  },
+  {
+    name: 'Shared Half-Day Game Drive for Couples',
+    image: 'gamedrive-1',
+    alt: 'Shared game drive for couples at Acacia Ranch',
+    lvl: 'Safari · Shared Premium',
+    cls: 'Premium Shared',
+    summary: 'Shared safari vehicle for a half day of premium wildlife viewing for two.',
+    priceSmall: 'Per person · premium experience',
+    priceBig: 'KES 12,000',
+    priceSpan: 'Half-day, 3–4 hours, includes premium water, coffee service, and wildlife checklist',
+    process: [
+      'Small group experience (maximum 6 guests).',
+      'Premium thermos coffee and biscuits included.',
+      'Wildlife viewing checklist and binoculars provided.',
+      'Professional guide with spotting scope.',
+      'Half-day, 3–4 hours, includes premium water and coffee service.',
+    ],
+    href: '/experiences/game-drives/',
+    bookHref: '/book/?game-drive=shared-half-day',
+  },
+  {
+    name: 'Bonfire Chill for Two',
+    image: 'bonfire-1',
+    alt: 'Bonfire for two at Acacia Ranch',
+    lvl: 'Relaxation · Premium',
+    cls: 'Premium Add-on',
+    summary: 'Private fire, premium setup and up to four hours of wide-open night sky for two with champagne.',
+    priceSmall: 'Premium setup',
+    priceBig: 'KES 15,000',
+    priceSpan: 'Up to 4 hours, with champagne service, seating and dedicated attendant',
+    process: [
+      'Dedicated bonfire attendant for the entire experience.',
+      'Champagne service on arrival.',
+      'Premium seating with cushions and blankets.',
+      'Soft ambient lighting with lanterns.',
+      'Can be paired with a celebration package or dinner.',
+      'Firewood and sustainable fuel included.',
+    ],
+    href: '/experiences/bonfire/',
+    bookHref: '/book/?experience=bonfire',
+  },
+  {
+    name: 'Bush Picnic for Two',
+    image: 'picnic-1',
+    alt: 'Bush picnic for two at Acacia Ranch',
+    lvl: 'Relaxation · Premium',
+    cls: 'Premium Add-on',
+    summary: 'Premium private picnic for two with gourmet basket and champagne.',
+    priceSmall: 'Premium setup · up to 4 hours',
+    priceBig: 'KES 18,000',
+    priceSpan: 'Gourmet basket with artisanal cheeses, champagne flute, and private blanket',
+    process: [
+      'Fully curated gourmet basket with artisanal cheeses, charcuterie, and fresh fruit.',
+      'Champagne flute and chilled service.',
+      'Private blankets and cushions in premium design.',
+      'Dietary requirements accommodated with advance notice.',
+      'Weather-independent setup: gazebo option available.',
+      'Dedicated picnic host for up to 4 hours.',
+    ],
+    href: '/experiences/bush-picnic/',
+    bookHref: '/book/?experience=bush-picnic',
+  },
+  {
+    name: 'Shooting Range for Two',
+    image: 'range-1',
+    alt: 'Shooting range for two at Acacia Ranch',
+    lvl: 'Adventure · Premium',
+    cls: 'Premium',
+    summary: 'Premium supervised shooting for two, with 20 premium bullets.',
+    priceSmall: 'Premium session',
+    priceBig: 'KES 8,000',
+    priceSpan: 'Includes premium 20-ball ammo package, ear protection, and target keepsake',
+    process: [
+      'Personalized stance and grip coaching for two.',
+      'Premium .22LR ammunition package.',
+      'Custom ear and eye protection set to keep.',
+      'Targetkeepsake printed with shot grouping.',
+      'Certified NRA-trained instructor.',
+      'Booking in advance required.',
+    ],
+    href: '/experiences/shooting-range/',
+    bookHref: '/book/?experience=shooting-range',
+  },
+  {
+    name: 'Paintball for Two',
+    image: 'paintball-1',
+    alt: 'Paintball for two at Acacia Ranch',
+    lvl: 'Adventure · Premium',
+    cls: 'Premium',
+    summary: 'Premium outdoor skirmish for two, with 150 paintballs.',
+    priceSmall: 'Premium session',
+    priceBig: 'KES 6,000',
+    priceSpan: 'Includes equipment, 150 paintballs, refreshment towel, and private changing area',
+    process: [
+      'Private changing area with lockers.',
+      'Equipment sanitized before and after use.',
+      '150 paintballs (enhanced capacity).',
+      'Refreshment towel and water station.',
+      'Private skirmish area with new barriers and obstacles.',
+      'Groups welcome with advance booking.',
+    ],
+    href: '/experiences/paintball/',
+    bookHref: '/book/?experience=paintball',
+  },
+  {
+    name: 'Farm Visit for Two',
+    image: 'farm-1',
+    alt: 'Farm visit for two at Acacia Ranch',
+    lvl: 'Adventure · Premium',
+    cls: 'Premium Add-on',
+    summary: 'Premium farm experience for two with fresh produce tasting.',
+    priceSmall: 'Per person',
+    priceBig: 'KES 4,000',
+    priceSpan: 'Includes fresh produce tasting, artisanal jam jar, and farm-to-table lunch voucher',
+    process: [
+      'Guided tour of the working organic garden.',
+      'Fresh produce tasting (seasonal fruits, vegetables, herbs).',
+      'Artisanal jam jar (500g) to take home.',
+      'Farm-to-table lunch voucher for the ranch restaurant (KES 8,000 value).',
+      'Wear comfortable walking shoes.',
+      'Seasonal availability: spring harvest (Oct–Dec) and autumn harvest (Mar–May).',
+    ],
+    href: '/experiences/farm-visit/',
+    bookHref: '/book/?experience=farm-visit',
+  },
+];
+
+
+const atvIncludes = [
+  '2-Hour Guided Night ATV Trail Adventure',
+  'ATV Safety Briefing & Preparation',
+  'Welcome Refreshments',
+  'Bring a Plus-One Experience',
+  'Professional Photography',
+  'Professional Reels & Content Creation',
+  'After-Drive Party Access',
+  'Live DJ Entertainment',
+  'Bonfire Experience',
+  'Social Networking & Entertainment',
+  'Cocktails',
+  'Two Glasses of Mocktails',
+  'Five Rounds of Shots (Choice of Cognac, Whisky, Gin, etc.)',
+];
+
+const atvSchedule: [string, string][] = [
+  ['6:00 PM', 'Arrival & Registration'],
+  ['6:00 – 7:00 PM', 'ATV Briefing, Preparation & Refreshments'],
+  ['7:00 – 9:00 PM', 'Guided Night ATV Trail'],
+  ['9:00 PM onwards', 'Live DJ, Bonfire, Drinks & After-Party'],
+];
+
+const balloonIncludes = [
+  'Pre-flight Safety Briefing',
+  '45–60 Minutes Scenic Hot Air Balloon Flight',
+  'Spectacular Aerial Views of Mt. Kenya and Laikipia Landscapes',
+  'Magical Sunrise Experience',
+  'Champagne or Juice Celebration Toast',
+  'Professional Photography Opportunities',
+  'Flight Certificate',
+  'Return Transfers from Acacia Ranch',
+  'Light Refreshments',
+  'Professional Pilots & Safety Equipment',
+];
+
+const gameDriveRows = [
+  { slug: 'shared-half-day', name: 'Shared Half-Day Game Drive', duration: '3–4 hours', resident: 4500, nonResident: 60, unit: 'per person' },
+  { slug: 'shared-full-day', name: 'Shared Full-Day Game Drive', duration: '6–8 hours', resident: 7500, nonResident: 100, unit: 'per person' },
+  { slug: 'private-half-day', name: 'Private Half-Day Game Drive', duration: '3–4 hours · up to 6 guests', resident: 18000, nonResident: 240, unit: 'per vehicle' },
+  { slug: 'private-full-day', name: 'Private Full-Day Game Drive', duration: '6–8 hours · up to 6 guests', resident: 30000, nonResident: 400, unit: 'per vehicle' },
+];
+
+const ranchActivities = [
+  { slug: 'farm-visit', name: 'Farm Visit Experience', price: 3000, unit: 'per person', note: 'Fully redeemable on activities or farm produce on the same day.', image: 'farm-1', position: 'center 50%' },
+  { slug: 'horse-riding', name: 'Horse Riding', price: 2500, unit: 'per person', note: '30 minutes.', image: 'horse-1', position: 'center 40%' },
+  { slug: 'archery', name: 'Archery', price: 1500, unit: 'per session', note: 'Includes bow, arrows and safety briefing.', image: 'archery-1', position: 'center 50%' },
+  { slug: 'scenic-photography', name: 'Scenic Photography Experience', price: 1000, unit: 'per person', note: 'Flexible duration.', image: 'photo-1', position: 'center 35%' },
+  { slug: 'bonfire', name: 'Bonfire Chill Setup', price: 5000, unit: 'per setup', note: 'Up to 4 hours.', image: 'bonfire-1', position: 'center 45%' },
+  { slug: 'zip-lining', name: 'Zip Lining', price: 1500, unit: 'per ride', note: 'Includes safety gear.', image: 'zip-1', position: 'center 45%' },
+  { slug: 'paintball', name: 'Paintball', price: 2000, unit: 'per session', note: 'Includes equipment and 100 paintballs.', image: 'paintball-1', position: 'center 35%' },
+  { slug: 'shooting-range', name: 'Shooting Range Experience', price: 3000, unit: 'per session', note: 'Includes 20 bullets and safety briefing.', image: 'range-1', position: 'center 40%' },
+  { slug: 'bush-picnic', name: 'Bush Picnic', price: 3500, unit: 'per setup', note: 'Up to 4 hours, includes picnic setup and basket.', image: 'picnic-1', position: 'center 55%' },
+];
+
+const team = [
+  {
+    slug: 'half-day',
+    name: 'Half-Day Team Building Experience',
+    tag: 'A Focused & Refreshing Team Experience',
+    price: 5000,
+    duration: '⏱ Approximately 3½ hours',
+    image: 'teamhalf-1',
+    badge: '',
+    items: [
+      'Welcome refreshments: tea, coffee and snacks',
+      'Professional team-building facilitator',
+      'Giant Jenga Challenge',
+      'Stick Catching Challenge',
+      'Ring Toss Competition',
+      'Cornhole Games',
+      'All-Weather Tic-Tac-Toe',
+      'Connect Four Challenge',
+      'Team coordination and communication exercises',
+      'Access to team-building grounds and equipment',
+      'Drinking water',
+      'Group photography',
+    ],
+    schedule: [
+      ['9:00–9:30 AM', 'Arrival, welcome & briefing'],
+      ['9:30–11:30 AM', 'Team-building games & challenges'],
+      ['11:30 AM–12:30 PM', 'Team highlights, photography & wrap-up'],
+    ],
+  },
+  {
+    slug: 'full-day',
+    name: 'Full-Day Team Building Experience',
+    tag: 'The Complete Outdoor Team Experience',
+    price: 7900,
+    duration: '⏱ Approximately 7½ hours',
+    image: 'teamfull-1',
+    badge: 'Most Popular',
+    items: [
+      'Welcome tea, coffee and morning snacks',
+      'Professional team-building facilitator',
+      'All Half-Day team-building games',
+      'Guided archery challenge',
+      'Team Olympics and competitive challenges',
+      'Relay races and tug-of-war',
+      'Team coordination and leadership exercises',
+      'Buffet lunch',
+      'Afternoon tea and refreshments',
+      'Access to outdoor team-building grounds',
+      'Group photography',
+      'Team awards and recognition',
+    ],
+    schedule: [
+      ['9:00–9:30 AM', 'Arrival, registration & briefing'],
+      ['9:30–11:00 AM', 'Team bonding & outdoor games'],
+      ['11:00 AM–12:30 PM', 'Archery & team challenges'],
+      ['12:30–1:30 PM', 'Buffet lunch & relaxation'],
+      ['1:30–3:30 PM', 'Team Olympics & group activities'],
+      ['3:30–4:00 PM', 'Afternoon tea & team reflections'],
+      ['4:00–4:30 PM', 'Awards, photography & departure'],
+    ],
+  },
+  {
+    slug: 'ultimate-corporate-retreat',
+    name: 'The Ultimate Corporate Retreat',
+    tag: 'Our premium, fully coordinated corporate day',
+    price: 10000,
+    duration: '⏱ Approximately 8 hours',
+    image: 'teamult-1',
+    badge: 'VIP',
+    items: [
+      'VIP welcome refreshments and gourmet snacks',
+      'Dedicated professional facilitator and event coordination',
+      'All Half-Day and Full-Day team-building games',
+      'Giant Jenga, Stick Catching, Ring Toss, Cornhole, Tic-Tac-Toe and Connect Four',
+      'Guided archery experience',
+      'Leadership and problem-solving challenges',
+      'Team Olympics, relay races and tug-of-war',
+      'Guided Sip & Paint experience with materials provided',
+      'Premium buffet lunch: chef\'s selection',
+      'Afternoon high tea and desserts',
+      'Scenic ranch tour and Mt. Kenya viewpoint photography',
+      'Professional group photography',
+      'Team awards and certificates',
+      'Optional customized corporate branding',
+    ],
+    schedule: [
+      ['9:00–9:30 AM', 'VIP arrival, welcome tea & briefing'],
+      ['9:30–11:00 AM', 'Interactive team games & icebreakers'],
+      ['11:00 AM–12:00 PM', 'Archery & leadership challenges'],
+      ['12:00–1:00 PM', 'Team Olympics & competitive games'],
+      ['1:00–2:00 PM', 'Premium buffet lunch'],
+      ['2:00–3:30 PM', 'Guided Sip & Paint experience'],
+      ['3:30–4:30 PM', 'Scenic ranch experience & photography'],
+      ['4:30–5:00 PM', 'Awards, certificates & closing ceremony'],
+    ],
+  },
+];
+
+const gallery = [
+  { name: 'pool', alt: 'Indoor swimming pool' },
+  { name: 's1-living', alt: 'Presidential Residence living room' },
+  { name: 'bathtub', alt: 'Freestanding bathtub' },
+  { name: 'vanity', alt: 'Marble vanity' },
+  { name: 'suite-wide', alt: 'Open-plan suite' },
+  { name: 'firepit-swing', alt: 'Fire pit and swing' },
+  { name: 'suite-tub-bed', alt: 'Bed facing the bathtub and views' },
+  { name: 'jacuzzi', alt: 'Jacuzzi with a view' },
+  { name: 'deck', alt: 'Timber deck' },
+  { name: 'fireplace-swing', alt: 'Fireplace with view to the swing' },
+  { name: 'suite-bedroom', alt: 'Suite bedroom' },
+  { name: 'fireplace-view', alt: 'Stone fireplace and open doors' },
+];
+
+const suiteList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Suites and residences at Acacia Ranch',
+  itemListElement: suites.map((suite, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: suite.name,
+    url: `${site.url}/stay/${suite.slug}/`,
+  })),
+};
+
+const experienceList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Experiences and activities at Acacia Ranch',
+  itemListElement: experiences.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    url: `${site.url}/experiences/${item.slug}/`,
+  })),
+};
+
+const celebrationList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Celebration packages at Acacia Ranch',
+  itemListElement: celebrationPackages.map((pkg, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: pkg.name,
+    url: `${site.url}/celebrations/${pkg.category}/${pkg.slug}/`,
+  })),
+};
+---
+
+<Ranch title={title} description={description} jsonLd={[suiteList, experienceList, celebrationList]}>
+  <!-- HERO -->
+  <section class="hero" id="home" style="padding:0;">
+    <div class="hero-bg">
+      <Photo name="suite-wide" alt="Suite with stone fireplace, open bathtub and views of the lawn" widths={[600, 900, 1400]} sizes="33vw" loading="eager" fetchpriority="high" />
+      <Photo name="jacuzzi" alt="Private jacuzzi overlooking the hills" widths={[600, 900, 1400]} sizes="33vw" loading="eager" />
+      <Photo name="firepit-swing" alt="Fire pit and wooden swing beside the pond" widths={[600, 900, 1400]} sizes="33vw" loading="eager" />
+    </div>
+    <div class="inner">
+      <img class="hero-logo" src="/logo.png" alt="Acacia Ranch" width="132" height="132" />
+      <div class="hello">Hello</div>
+      <h1>Welcome to <span style="white-space:nowrap;">Acacia</span> Ranch</h1>
+      <div class="tag">Where Luxury Meets the Untamed Beauty of Nature</div>
+      <div class="sub">An Exclusive Luxury Retreat in the Heart of Laikipia, Kenya</div>
+      <p class="lead">Discover a world where breathtaking landscapes, refined elegance, and exceptional hospitality come together to create an extraordinary escape.</p>
+      <div class="ctas">
+        <a class="btn ghost" href="#welcome">Discover Your Escape</a>
+        <a class="btn ghost" href="#suites">Explore Our Suites</a>
+        <a class="btn book" href="/book/">Book Your Stay</a>
+      </div>
+    </div>
+    <a href="#welcome" class="scroll">Scroll</a>
+  </section>
+
+  <!-- ACTIVITY CARDS -->
+  <section id="activity-cards" style="background:#ffffff;">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Activities &amp; Rates</div>
+        <h2>Experiences to Add to Your Stay</h2>
+        <p>Adventure on the mountain, quiet luxury in the suites, and one price for every way you want to play it.</p>
+      </div>
+
+    <div class="levels" id="activity-levels">
+      {activityCards.map((card) => (
+        <div class="lv reveal">
+          <div class="ph">
+            <Photo
+              name={card.image}
+              alt={card.alt}
+              widths={[480, 800, 1200]}
+              sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 33vw"
+            />
+            <div class="lvl">{card.lvl}</div>
+            <div class="cls">{card.cls}</div>
+            <div class="price">
+              <small>{card.priceSmall}</small>
+              <b>{card.priceBig}</b>
+              {card.priceSpan ? <span>{card.priceSpan}</span> : null}
+            </div>
+          </div>
+          <div class="body">
+            <h3>{card.name}</h3>
+            <p>{card.summary}</p>
+            {card.process && card.process.length > 0 ? (
+              <ul class="act-process">
+                {card.process.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            ) : null}
+            <div class="acts">
+              <a class="btn line" href={card.href}>View Details</a>
+              <a class="btn" href={card.bookHref}>Book Now</a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="fx">Activities are arranged for your stay and confirmed directly with the ranch team. Prices are per person, per session or per booking as shown.</p>
+    </div>
+  </section>
+
+  <!-- WELCOME -->
+  <section id="welcome">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="eyebrow">Welcome</div>
+        <h2>A sanctuary of tranquility &amp; sophistication</h2>
+        <svg class="divider" viewBox="0 0 120 18" aria-hidden="true"><path d="M0 9h46M74 9h46" stroke="#b98f5a"></path><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#b98f5a"></path></svg>
+        <p>Nestled within the spectacular landscapes of Laikipia, Acacia Ranch is a sanctuary of tranquility, sophistication, and unforgettable experiences. Surrounded by sweeping mountain views, captivating wildlife, and the timeless beauty of the African wilderness, our retreat invites you to experience luxury beyond the ordinary.</p>
+        <p>From elegantly appointed mountain-view suites and private Jacuzzis to exclusive dining experiences, thrilling outdoor adventures, and intimate romantic escapes, every detail is thoughtfully curated to offer an exceptional stay.</p>
+        <p>Whether you are seeking a romantic getaway, a peaceful family retreat, a celebration of life's special moments, or an adventurous escape into nature, Acacia Ranch promises a remarkable experience defined by comfort, exclusivity, and genuine African hospitality.</p>
+      </div>
+      <div class="frame reveal">
+        <Photo name="royal-6" alt="Suite deck with glass walls, a freestanding bathtub and green hillside views" widths={[520, 900, 1300]} sizes="(max-width: 1000px) 100vw, 50vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote">
+    <div class="wrap reveal">
+      <h2>Acacia Ranch — Beyond Luxury. Beyond Expectations.</h2>
+      <span class="eyebrow">Laikipia · Kenya</span>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap split">
+      <div class="frame left reveal">
+        <Photo name="giraffe-zebra" alt="Guest in traditional attire with a basket, among giraffes and zebras at the ranch" widths={[520, 900, 1300]} sizes="(max-width: 1000px) 100vw, 50vw" />
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">The Acacia Experience</div>
+        <h2>A Destination Unlike Any Other</h2>
+        <svg class="divider" viewBox="0 0 120 18" aria-hidden="true"><path d="M0 9h46M74 9h46" stroke="#b98f5a"></path><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#b98f5a"></path></svg>
+        <p>At Acacia Ranch, luxury is more than accommodation — it is a feeling, an experience, and a collection of unforgettable moments.</p>
+        <p>Wake up to magnificent mountain views, indulge in the privacy of your own luxury suite, discover the beauty of the surrounding wilderness, and enjoy exceptional culinary experiences beneath the African sky.</p>
+        <p>Every stay is an invitation to reconnect with nature, celebrate life's finest moments, and experience the extraordinary.</p>
+        <a class="btn book" href="/book/" style="margin-top:10px;">Book Your Stay</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUITES -->
+  <section id="suites" style="background:#ffffff;">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Explore Our Suites</div>
+        <h2>Six Levels of Luxury</h2>
+        <p>From the Deluxe Retreat to the Presidential Residence, every suite pairs refined comfort with genuine African hospitality. Rates are per night.</p>
+      </div>
+      <div class="levels" id="levels">
+        {suites.map((suite) => (
+          <div class="lv reveal">
+            <div class="ph">
+              <Photo name={suite.image} alt={suite.name} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 33vw" />
+              <div class="lvl">Level {suite.level}</div>
+              <div class="cls">{suite.className}</div>
+              <div class="price">
+                <small>From, per night</small>
+                <b>{kes(suite.rates[0].hb)}</b> <span>{usd(suite.rates[0].hb)} · Half Board</span>
+                <span class="fb">Full Board {kes(suite.rates[0].fb)} {usd(suite.rates[0].fb)}</span>
+              </div>
+            </div>
+            <div class="body">
+              <h3>{suite.name}</h3>
+              <p>{suite.description}</p>
+              <div class="acts">
+                <a class="btn line" href={`/stay/${suite.slug}/`}>View Details</a>
+                <a class="btn" href={`/book/?suite=${suite.slug}`}>Book Now</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="fx">US dollar prices are approximate, at 1 USD = KES 128.</p>
+    </div>
+  </section>
+
+  <!-- BIRTHDAYS -->
+  <section class="bday" id="birthdays">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Birthday Celebrations</div>
+        <h2>Celebrate in Unforgettable Style</h2>
+        <p>Beautiful decorations, fine dining, entertainment and memorable experiences, all arranged by our team so you can simply enjoy the day. Add a package to any suite booking.</p>
+      </div>
+      <div class="levels" id="bdays">
+        {birthdayPackages.map((pkg, index) => (
+          <div class={`lv pk reveal${pkg.badge === 'Most Popular' ? ' pop' : ''}`}>
+            <div class="ph">
+              <Photo name={pkg.image} alt={pkg.name} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 33vw" />
+              <div class="lvl">Package {index + 1}</div>
+              {pkg.badge && <div class="ribbon">{pkg.badge}</div>}
+              <div class="price">
+                <small>Package price</small>
+                <b>{kes(pkg.price)}</b> <span>{usd(pkg.price)}</span>
+              </div>
+            </div>
+            <div class="body">
+              <h3>{pkg.name}</h3>
+              <p>{pkg.tag}</p>
+              <div><span class="guests">👥 {pkg.guests}</span></div>
+              <ul>{pkg.items.map((item) => <li>{item}</li>)}</ul>
+              <div class="acts">
+                <a class="btn line" href={`/celebrations/birthdays/${pkg.slug}/`}>View Photos</a>
+                <a class="btn" href={`/book/?package=${pkg.slug}`}>Add to My Booking</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="fx">Package prices are one-off and added to your suite booking. US dollar prices are approximate, at 1 USD = KES 128.</p>
+    </div>
+  </section>
+
+  <!-- ANNIVERSARIES -->
+  <section class="anniv" id="anniversaries" style="background:var(--sand);">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Anniversary Celebrations</div>
+        <h2>Celebrate Your Love Story</h2>
+        <p>Romantic settings, candlelit dining and thoughtful surprises for the two of you, beneath the Laikipia sky. Add a package to any suite booking.</p>
+      </div>
+      <div class="levels" id="annivs">
+        {anniversaryPackages.map((pkg, index) => (
+          <div class={`lv pk reveal${pkg.badge === 'Most Popular' ? ' pop' : ''}`}>
+            <div class="ph">
+              <Photo name={pkg.image} alt={pkg.name} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 33vw" />
+              <div class="lvl">Package {index + 1}</div>
+              {pkg.badge && <div class="ribbon">{pkg.badge}</div>}
+              <div class="price">
+                <small>Package price</small>
+                <b>{kes(pkg.price)}</b> <span>{usd(pkg.price)}</span>
+              </div>
+            </div>
+            <div class="body">
+              <h3>{pkg.name}</h3>
+              <p>{pkg.tag}</p>
+              <div><span class="guests">👥 {pkg.guests}</span></div>
+              <ul>{pkg.items.map((item) => <li>{item}</li>)}</ul>
+              <div class="acts">
+                <a class="btn line" href={`/celebrations/anniversaries/${pkg.slug}/`}>View Photos</a>
+                <a class="btn" href={`/book/?package=${pkg.slug}`}>Add to My Booking</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="fx">Package prices are one-off and added to your suite booking. US dollar prices are approximate, at 1 USD = KES 128.</p>
+    </div>
+  </section>
+
+  <!-- HONEYMOONS -->
+  <section class="bday" id="honeymoons">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Honeymoon Packages</div>
+        <h2>Begin Forever in Laikipia</h2>
+        <p>Romance, privacy and unforgettable moments for newlyweds, every detail prepared so you can simply be together. Add a package to any suite booking.</p>
+      </div>
+      <div class="levels" id="honeys">
+        {honeymoonPackages.map((pkg, index) => (
+          <div class={`lv pk reveal${pkg.badge === 'Most Popular' ? ' pop' : ''}`}>
+            <div class="ph">
+              <Photo name={pkg.image} alt={pkg.name} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 33vw" />
+              <div class="lvl">Package {index + 1}</div>
+              {pkg.badge && <div class="ribbon">{pkg.badge}</div>}
+              <div class="price">
+                <small>Package price</small>
+                <b>{kes(pkg.price)}</b> <span>{usd(pkg.price)}</span>
+              </div>
+            </div>
+            <div class="body">
+              <h3>{pkg.name}</h3>
+              <p>{pkg.tag}</p>
+              <div><span class="guests">👥 {pkg.guests}</span></div>
+              <ul>{pkg.items.map((item) => <li>{item}</li>)}</ul>
+              <div class="acts">
+                <a class="btn" href={`/book/?package=${pkg.slug}`}>Add to My Booking</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="fx">Package prices are per couple and added to your suite booking. US dollar prices are approximate, at 1 USD = KES 128.</p>
+    </div>
+  </section>
+
+  <!-- HELICOPTER ARRIVALS -->
+  <section class="sky" id="sky">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">The Signature Sky Collection</div>
+        <h2>Five Levels of Luxury. Five Extraordinary Arrivals.</h2>
+        <p>Each helicopter package offers a different level of exclusivity, from an intimate romantic flight to an exceptional presidential arrival. The higher the package, the more personalized the hospitality, refreshments, scenic experiences and VIP treatment.</p>
+      </div>
+      <div class="levels" id="skys">
+        {helicopterPackages.map((pkg) => {
+          const main = pkg.privileges.slice(0, 6);
+          const extra = pkg.privileges.slice(6);
+          return (
+            <div class={`lv pk reveal${pkg.level.includes('Presidential') ? ' pop' : ''}`}>
+              <div class="ph">
+                <Photo name={pkg.image} alt={pkg.name} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 33vw" position={pkg.position} />
+                <div class="lvl">{pkg.level}</div>
+                {pkg.level.includes('Presidential') && <div class="ribbon">Presidential</div>}
+                <div class="price">
+                  <small>Package price</small>
+                  <b>{kes(pkg.price)}</b> <span>{usd(pkg.price)}</span>
+                </div>
+              </div>
+              <div class="body">
+                <h3>{pkg.name}</h3>
+                <div><span class="guests">🚁 {pkg.aircraft} · Up to {pkg.max} guests</span></div>
+                <p class="lead2" style="margin-top:14px;">{pkg.lead.replace('Mount Kenya', 'Mt. Kenya')}</p>
+                <ul>{main.map((item) => <li>{item}</li>)}</ul>
+                {extra.length > 0 && (
+                  <details class="more">
+                    <summary>+ {extra.length} more privileges</summary>
+                    <ul>{extra.map((item) => <li>{item}</li>)}</ul>
+                  </details>
+                )}
+                <div class="arrive"><b>Arrival treatment</b>{pkg.arrive}</div>
+                <div class="acts">
+                  <a class="btn line" href="/arrivals/helicopter/">View Photos</a>
+                  <a class="btn" href={`/book/?arrival=${pkg.slug}`}>Book &amp; Pay</a>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div class="skynote reveal">
+        <div class="cond">
+          <h4>Good to know</h4>
+          <p>Prices are per flight and include every privilege listed for your package. Choose your package, pick your date and pay with M-Pesa.</p>
+          <p>Each package has a maximum number of guests, set by the helicopter: Robinson R44 up to 3, R66 up to 4, Airbus H125 up to 5, H130 up to 7 and H145 up to 8. Please travel with light, soft luggage.</p>
+          <p>For your safety, flights operate in suitable weather. If weather prevents your flight on the day, it is moved to the next suitable time.</p>
+        </div>
+        <div class="promise">
+          <h4>Acacia Ranch Signature Promise</h4>From a graceful romantic escape to a presidential grand arrival, every journey is designed to feel extraordinary. The difference is not simply how you travel, but how you are welcomed, celebrated and remembered.<div class="motto">The Signature Sky Collection: Luxury Begins Above the Clouds.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP ROAD ARRIVALS & TRANSFERS -->
+  <section class="bday road" id="transfers">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">VIP Road Arrivals</div>
+        <h2>Arrive in Style, Escorted in Comfort</h2>
+        <p>Designed for distinguished guests, celebrities, executives, honeymooners and private groups seeking privacy, comfort and exceptional hospitality.</p>
+      </div>
+      <div class="levels r4" id="roads">
+        {roadPackages.map((pkg) => {
+          const items = pkg.items ?? [];
+          const main = items.slice(0, 8);
+          const extra = items.slice(8);
+          return (
+            <div class={`lv pk reveal${pkg.level.includes('Presidential') ? ' pop' : ''}`}>
+              <div class="ph">
+                <Photo name={pkg.image} alt={pkg.name} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, (max-width: 1000px) 50vw, 33vw" position={pkg.position} />
+                <div class="lvl">{pkg.level}</div>
+                {pkg.level.includes('Presidential') && <div class="ribbon">Presidential</div>}
+                <div class="price">
+                  <small>Package price · Round trip</small>
+                  <b>{kes(pkg.price)}</b> <span>{usd(pkg.price)}</span>
+                </div>
+              </div>
+              <div class="body">
+                <h3>{pkg.name}</h3>
+                <div><span class="guests">{pkg.vehicle} · Up to {pkg.max} guests · Round trip</span></div>
+                <ul class="ulcols">{main.map((item) => <li>{item}</li>)}</ul>
+                {extra.length > 0 && (
+                  <details class="more">
+                    <summary>+ {extra.length} more inclusions</summary>
+                    <ul class="ulcols">{extra.map((item) => <li>{item}</li>)}</ul>
+                  </details>
+                )}
+                <div class="acts">
+                  <a class="btn line" href="/arrivals/vip-road/">View Photos</a>
+                  <a class="btn" href={`/book/?arrival=${pkg.slug}`}>Book &amp; Pay</a>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="subhead reveal" style="margin-top:90px;">
+        <div class="eyebrow">Tourist Transfers</div>
+        <h3 style="color:#f3e9da;">Comfortable Round-Trip Transfers</h3>
+        <p style="color:#cfc3b2;">Easy, comfortable travel to the ranch for individuals, families and groups.</p>
+      </div>
+      <div class="levels r2" id="tours">
+        {transferPackages.map((pkg) => (
+          <div class="lv pk reveal">
+            <div class="ph">
+              <Photo name={pkg.image} alt={pkg.name} widths={[480, 800, 1200]} sizes="(max-width: 860px) 100vw, 50vw" position={pkg.position} />
+              <div class="lvl">{pkg.level}</div>
+              <div class="price">
+                <small>per {pkg.unit} · Round trip</small>
+                <b>{kes(pkg.price)}</b> <span>{usd(pkg.price)} per {pkg.unit}</span>
+              </div>
+            </div>
+            <div class="body">
+              <h3>{pkg.name}</h3>
+              <div><span class="guests">{pkg.vehicle} · {pkg.cap ?? `Shared seats`} · Round trip</span></div>
+              <p class="lead2">{pkg.lead}</p>
+              <div style="flex:1 1 0%;"></div>
+              <div class="acts">
+                <a class="btn line" href="/arrivals/transfers/">View Photos</a>
+                <a class="btn" href={`/book/?transfer=${pkg.slug}`}>Book &amp; Pay</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="fx">All transfers are round trip. US dollar prices are approximate, at 1 USD = KES 128.</p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCES & ACTIVITIES -->
+  <section id="activities">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Experiences &amp; Activities</div>
+        <h2>Adventure in the Mt. Kenya Region</h2>
+        <p>From sunrise balloon flights and night ATV trails to horse riding, archery and bush picnics, there's something for every guest. Add any activity to your booking.</p>
+      </div>
+
+      <div class="sig reveal">
+        <div class="ph">
+          <Photo name="nightatv-1" alt="Night ATV Drive Experience" widths={[600, 1000, 1400]} sizes="(max-width: 1000px) 100vw, 45vw" />
+          <div class="gthumbs" id="atvthumbs">
+            {nightAtv.gallery.map((name, index) => (
+              <Photo name={name} alt={`Night ATV photo ${index + 1}`} widths={[120, 200]} sizes="62px" class={index === 0 ? 'on' : undefined} />
+            ))}
+          </div>
+        </div>
+        <div class="body">
+          <div class="eyebrow">Signature Experience · Saturday Nights</div>
+          <h3>Night ATV Drive Experience</h3>
+          <div class="pr">
+            <div>
+              <small>All-inclusive package</small>
+              <b>{kes(nightAtv.price)}</b> <span>{usd(nightAtv.price)} per person</span>
+            </div>
+          </div>
+          <h4>Activities &amp; experiences included</h4>
+          <ul>{atvIncludes.map((item) => <li>{item}</li>)}</ul>
+          <h4>Saturday night schedule</h4>
+          <table class="sched">
+            <tbody>{atvSchedule.map(([time, what]) => <tr><th scope="row">{time}</th><td>{what}</td></tr>)}</tbody>
+          </table>
+          <div class="acts-btn" style="margin-top:26px;">
+            <a class="btn" href="/book/?experience=night-atv-drive">Add to My Booking</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sig rev reveal">
+        <div class="ph">
+          <Photo name="balloon-1" alt="Hot Air Balloon Experience" widths={[600, 1000, 1400]} sizes="(max-width: 1000px) 100vw, 45vw" />
+          <div class="gthumbs" id="balloonthumbs">
+            {balloon.gallery.map((name, index) => (
+              <Photo name={name} alt={`Hot air balloon photo ${index + 1}`} widths={[120, 200]} sizes="62px" class={index === 0 ? 'on' : undefined} />
+            ))}
+          </div>
+        </div>
+        <div class="body">
+          <div class="eyebrow">Signature Experience · Sunrise</div>
+          <h3>Hot Air Balloon Experience</h3>
+          <div class="pr">
+            <div>
+              <small>Adults (12 years &amp; above)</small>
+              <b>{kes(30000)}</b> <span>{usd(30000)} per person</span>
+            </div>
+            <div>
+              <small>Children (6–11 years)</small>
+              <b>{kes(10000)}</b> <span>{usd(10000)} per child</span>
+            </div>
+          </div>
+          <h4>Package includes</h4>
+          <ul>{balloonIncludes.map((item) => <li>{item}</li>)}</ul>
+          <table class="sched" style="margin-top:18px;">
+            <tbody>
+              <tr><th scope="row">Flight schedule</th><td>Early morning, weather permitting</td></tr>
+              <tr><th scope="row">Location</th><td>Acacia Ranch, Naro Moru, Kenya</td></tr>
+            </tbody>
+          </table>
+          <p class="tagline">Rise Above. Create Memories That Last Forever.</p>
+          <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn" href="/book/?experience=hot-air-balloon">Book Adult Flight</a>
+            <a class="btn line" href="/book/?experience=hot-air-balloon">Book Child Flight</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="subhead reveal" id="game-drives">
+        <div class="eyebrow">Safari</div>
+        <h3>Game Drive Packages</h3>
+        <p>Guided wildlife viewing with a professional safari driver-guide.</p>
+      </div>
+      <div class="gd reveal">
+        <div class="gdban">
+          <div class="ph">
+            <Photo name="gamedrive-1" alt="Game drive wildlife viewing" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 100vw, 1120px" />
+            <div class="gthumbs" id="gdthumbs">
+              {['gamedrive-1', 'gamedrive-2', 'gamedrive-3', 'gamedrive-4', 'gamedrive-5', 'gamedrive-6'].map((name, index) => (
+                <Photo name={name} alt={`Game drive photo ${index + 1}`} widths={[120, 200]} sizes="62px" class={index === 0 ? 'on' : undefined} />
+              ))}
+            </div>
+          </div>
+        </div>
+        <table class="gdt">
+          <thead>
+            <tr>
+              <th scope="col">Game drive package</th>
+              <th scope="col">Citizens &amp; Residents</th>
+              <th scope="col">Non-Residents</th>
+              <th scope="col"><span class="sr-only">Book</span></th>
+            </tr>
+          </thead>
+          <tbody id="gdrows">
+            {gameDriveRows.map((row) => (
+              <tr>
+                <td><b style="color:var(--ink);">{row.name}</b><small>{row.duration}</small></td>
+                <td><b>{kes(row.resident)}</b><small>{row.unit}</small></td>
+                <td><b>${row.nonResident}</b><small>{row.unit}</small></td>
+                <td style="text-align:right;"><a class="btn line" href={`/book/?game-drive=${row.slug}`}>Add to My Booking</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="gdcols">
+          <div>
+            <h4>Half-Day Game Drive (3–4 Hours)</h4>
+            <ul>
+              <li>Guided wildlife viewing experience</li>
+              <li>Professional safari driver/guide</li>
+              <li>Scenic photography stops</li>
+              <li>Bottled drinking water</li>
+              <li>Comfortable safari vehicle</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Full-Day Game Drive (6–8 Hours)</h4>
+            <ul>
+              <li>Extended guided wildlife experience</li>
+              <li>Professional safari driver/guide</li>
+              <li>Multiple scenic photography stops</li>
+              <li>Bottled drinking water</li>
+              <li>Picnic lunch</li>
+              <li>Scenic relaxation stops</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Pricing conditions</h4>
+            <ul>
+              <li>Private rates are per vehicle, with a suggested maximum of 6 guests.</li>
+              <li>Shared rates are per person.</li>
+              <li>Conservancy entry fees are charged separately where applicable.</li>
+              <li>All game drives are subject to availability and wildlife-viewing conditions.</li>
+              <li>Non-Resident rates are charged in KES at 1 USD = KES 128.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="subhead reveal">
+        <div class="eyebrow">Activities Rate Card</div>
+        <h3>Ranch Activities</h3>
+      </div>
+      <div class="agrid" id="actgrid">
+        {ranchActivities.map((activity) => (
+          <div class="act reveal">
+            <Photo name={activity.image} alt={activity.name} widths={[400, 700, 1000]} sizes="(max-width: 760px) 100vw, 33vw" position={activity.position} class="abg" />
+            <h4>{activity.name}</h4>
+            <div class="ap"><b>{kes(activity.price)}</b> <span>{activity.unit} · {usd(activity.price)}</span></div>
+            <p>{activity.note}</p>
+            <div class="abtns">
+              <a class="btn line" href={`/experiences/${activity.slug}/`}>View Photos</a>
+              <a class="btn line" href={`/book/?experience=${activity.slug}`}>Add to My Booking</a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="subhead reveal" id="kids">
+        <div class="eyebrow">For Little Adventurers</div>
+        <h3>Kids' Activities</h3>
+        <p>Twelve activities to keep children happy all day.</p>
+      </div>
+      <div class="kidsbox reveal">
+        <div class="ph">
+          <Photo name="gaming-1" alt="Kids' gaming room with PlayStation and Xbox consoles" widths={[520, 900, 1200]} sizes="(max-width: 1000px) 100vw, 42vw" />
+          <div class="fbadge"><b>Free for Full Board guests</b>All 12 kids' activities are complimentary for Full Board guests, at no extra charge.</div>
+        </div>
+        <div class="body">
+          <div class="eyebrow">Half Board Guests &amp; Day Visitors</div>
+          <table class="ktable" id="ktable">
+            <thead>
+              <tr><th scope="col">Activity</th><th scope="col">Price per child</th></tr>
+            </thead>
+            <tbody>
+              {kidsActivities.map((activity) => (
+                <tr>
+                  <td>{activity.name}{activity.image && <a class="kphotos" href="/kids/">View photos</a>}</td>
+                  <td>{kes(activity.price)} <span class="sm">{usd(activity.price)}</span></td>
+                </tr>
+              ))}
+              <tr class="t"><td>Total if purchased separately</td><td>{kes(kidsActivitiesTotal)} <span class="sm">{usd(kidsActivitiesTotal)}</span></td></tr>
+            </tbody>
+          </table>
+          <div class="pass">
+            <div><b>Kids Adventure Pass</b><br /><span>All 12 activities in one pass. Pass price coming soon.</span></div>
+            <a class="btn" href="/book/?kids=1">Add Kids' Activities</a>
+          </div>
+        </div>
+      </div>
+      <p class="fx">All prices are in Kenyan Shillings (KES). US dollar prices are approximate, at 1 USD = KES 128.</p>
+    </div>
+  </section>
+
+  <!-- TEAM BUILDING -->
+  <section class="bday team" id="team">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Corporate Team Building Packages 2026/2027</div>
+        <h2>Team Building at Acacia Ranch</h2>
+        <div class="motto">Bond • Engage • Motivate • Achieve</div>
+        <p>Experience corporate team building at Acacia Ranch, where adventure, teamwork and nature come together. Our professionally curated packages are designed to strengthen collaboration, improve communication, inspire leadership and create lasting team memories.</p>
+      </div>
+      <div class="levels" id="teams">
+        {team.map((pkg, index) => (
+          <div class={`lv pk reveal${pkg.badge === 'Most Popular' ? ' pop' : ''}`}>
+            <div class="ph">
+              <Photo name={pkg.image} alt={pkg.name} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 33vw" />
+              <div class="lvl">Package {index + 1}</div>
+              {pkg.badge && <div class="ribbon">{pkg.badge}</div>}
+              <div class="price"><small>Per person</small><b>{kes(pkg.price)}</b> <span>{usd(pkg.price)}</span></div>
+            </div>
+            <div class="body">
+              <h3>{pkg.name}</h3>
+              <p>{pkg.tag}</p>
+              <div><span class="guests">{pkg.duration}</span></div>
+              <ul>{pkg.items.map((item) => <li>{item}</li>)}</ul>
+              <details class="ts">
+                <summary>Programme schedule</summary>
+                <table><tbody>{pkg.schedule.map(([time, what]) => <tr><th scope="row">{time}</th><td>{what}</td></tr>)}</tbody></table>
+              </details>
+              <div class="acts">
+                <a class="btn line" href="/team-building/">View Photos</a>
+                <a class="btn" href={`/book/?team=${pkg.slug}`}>Book &amp; Pay</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="teamfoot reveal">
+        <div class="ideal"><b>Ideal for</b>Corporate teams, NGOs, institutions, schools, colleges, church groups, associations and special-interest groups.</div>
+        <div class="nb">Accommodation and transportation are charged separately unless included in a customized quotation. US dollar prices are approximate, at 1 USD = KES 128.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMENTS -->
+  <section class="moments">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Your Escape, Your Way</div>
+        <h2>Made for life's finest moments</h2>
+      </div>
+      <div class="mgrid reveal">
+        <div class="m">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+          <h3>Romantic Getaways</h3>
+          <p>Intimate escapes for two, with privacy and views to match.</p>
+        </div>
+        <div class="m">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"></circle><circle cx="17" cy="9" r="2.3"></circle><path d="M2.5 20c0-3.5 2.5-6 5.5-6s5.5 2.5 5.5 6M13 20c0-2.6 1.8-4.6 4-4.6s4 2 4 4.6"></path></svg>
+          <h3>Family Retreats</h3>
+          <p>Peaceful time together in wide-open country.</p>
+        </div>
+        <div class="m">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"></path></svg>
+          <h3>Celebrations</h3>
+          <p>Birthdays, anniversaries and milestones to remember.</p>
+        </div>
+        <div class="m">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z"></path><circle cx="17" cy="5" r="2"></circle></svg>
+          <h3>Adventure</h3>
+          <p>Wildlife, wide skies and the untamed beauty of Laikipia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Gallery</div>
+        <h2>Moments at Acacia</h2>
+      </div>
+      <div class="gallery" id="gal">
+        {gallery.map((item) => (
+          <figure class="reveal">
+            <Photo name={item.name} alt={item.alt} widths={[400, 700, 1000]} sizes="(max-width: 760px) 100vw, 25vw" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing" id="book">
+    <Photo name="suite-tub-bed" alt="Suite with a freestanding bathtub and hillside views" widths={[900, 1400, 1920]} sizes="100vw" />
+    <div class="wrap reveal">
+      <div class="eyebrow" style="color:#e9d3ae;">Acacia Ranch</div>
+      <h2>Your Private Escape Awaits.</h2>
+      <p>Beyond Luxury. Beyond Expectations. Begin planning your stay in the heart of Laikipia.</p>
+      <a class="btn book" href="/book/">Book Your Stay</a>
+    </div>
+  </section>
+</Ranch>

@@ -1,0 +1,47 @@
+---
+import type { Suite } from '../data/suites';
+import { kes, usd } from '../lib/format';
+
+interface Props {
+  suite: Suite;
+  compact?: boolean;
+}
+
+const { suite, compact = false } = Astro.props;
+---
+
+<div class="table-scroll">
+  <table class="rate-table">
+    <thead>
+      <tr>
+        <th scope="col">{suite.rateHead}</th>
+        {!compact && <th scope="col">Guests</th>}
+        <th scope="col" class="num">Half board</th>
+        <th scope="col" class="num">Full board</th>
+      </tr>
+    </thead>
+    <tbody>
+      {suite.rates.map((rate) => (
+        <tr>
+          <td>
+            {rate.label}
+            <small>Per night</small>
+          </td>
+          {!compact && <td>{rate.adults} adults</td>}
+          <td class="num">
+            {kes(rate.hb)}
+            <small>{usd(rate.hb)}</small>
+          </td>
+          <td class="num">
+            {kes(rate.fb)}
+            <small>{usd(rate.fb)}</small>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="small mt-3">
+  Rates are per night in Kenyan Shillings. US dollar figures are approximate at 1 USD = KES 128.
+  Availability, length-of-stay and festive-season rates are confirmed on WhatsApp before payment.
+</p>

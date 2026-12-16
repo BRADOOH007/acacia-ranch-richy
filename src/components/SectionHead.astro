@@ -1,0 +1,27 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  center?: boolean;
+  split?: boolean;
+  as?: 'h2' | 'h3';
+  id?: string;
+}
+
+const { eyebrow, title, intro, center = false, split = false, as = 'h2', id } = Astro.props;
+const Tag = as;
+---
+
+<div class={`section-head${center ? ' section-head--center' : ''}${split ? ' section-head--split' : ''}`}>
+  <div>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <Tag id={id}>{title}</Tag>
+    {intro && <p class="lead">{intro}</p>}
+  </div>
+  {split && (
+    <div>
+      <slot />
+    </div>
+  )}
+</div>

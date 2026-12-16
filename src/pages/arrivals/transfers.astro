@@ -1,0 +1,216 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { transferPackages } from '../../data/arrivals';
+import type { Faq } from '../../data/faqs';
+import { kes, usd } from '../../lib/format';
+
+const title = 'Airport & Tourist Transfers | Acacia Ranch';
+const description =
+  'Private and shared transfers to Acacia Ranch from JKIA, Wilson, Nairobi or Nanyuki. Shared from KES 6,000 per person; private vehicles from KES 30,000.';
+
+const transferFaqs: Faq[] = [
+  {
+    q: 'Where can you pick us up?',
+    a: 'We arrange pick-up from JKIA, Wilson Airport, a Nairobi hotel or residence, or Nanyuki. Send us your flight number, arrival time and luggage details and we will confirm the meeting point.',
+  },
+  {
+    q: 'Are transfers round trip?',
+    a: 'Transfers can be arranged as a round trip or one way. Tell us both dates when you enquire and we will quote the full journey.',
+  },
+  {
+    q: 'How many guests fit in a private vehicle?',
+    a: 'Each private tourist vehicle carries seven to eight guests. For larger groups we arrange additional vehicles and confirm the number needed with your quote.',
+  },
+  {
+    q: 'How long is the drive?',
+    a: 'The drive from Nairobi to Naro Moru normally takes around three hours, depending on traffic and the exact pick-up point. We build sensible timing around your flight.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: transferFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
+const transferSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Tourist transfers to Acacia Ranch',
+  itemListElement: transferPackages.map((pkg, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: pkg.name,
+    offers: {
+      '@type': 'Offer',
+      price: pkg.price,
+      priceCurrency: 'KES',
+    },
+  })),
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  image="/og/arrivals.jpg"
+  imageAlt="Tourist transfer to Acacia Ranch"
+  jsonLd={[transferSchema, faqSchema]}
+>
+  <PageHero
+    eyebrow="Transfers"
+    title="Nairobi to the ranch, simply arranged."
+    description="Private or shared tourist transfers from JKIA, Wilson Airport, Nairobi or Nanyuki. Comfortable vehicles, sensible timing and a driver who knows the route."
+    image="scenic-2"
+    imageAlt="Tourist transfer vehicle on a scenic Kenyan road"
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Arrivals', href: '/arrivals/' },
+      { label: 'Tourist Transfers', href: '/arrivals/transfers/' },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Book a transfer</a>
+      <a class="btn btn--ghost" href="#packages">See transfer options</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">Getting here</p>
+        <h2>The easy way north.</h2>
+        <p class="lead mt-3">
+          A transfer removes the logistics from your arrival. You are met, your luggage is handled,
+          and the drive to Naro Moru becomes part of the trip rather than a task.
+        </p>
+        <p>
+          Choose a shared tourist transfer if you are travelling simply, or a private vehicle if you
+          would rather travel on your own schedule. Both are arranged round trip or one way, with
+          pick-up from the airport, a Nairobi hotel or residence, or Nanyuki.
+        </p>
+        <div class="fact-row mt-4">
+          <div><b>2</b><span>Options</span></div>
+          <div><b>7–8</b><span>Guests per private vehicle</span></div>
+          <div><b>~3 hrs</b><span>From Nairobi</span></div>
+          <div><b>From {kes(6000)}</b><span>Per person</span></div>
+        </div>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Enquire</a>
+          <a class="btn btn--line" href="/arrivals/">All arrivals</a>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="privsafari-2" alt="Private tourist vehicle in Kenya" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">Private transfers · Nairobi to Naro Moru</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="packages">
+    <div class="container">
+      <SectionHead
+        eyebrow="Transfer options"
+        title="Shared or private"
+        intro="Both options include a professional driver and comfortable tourist vehicle. Choose by group size and privacy."
+      />
+      <div class="grid grid--2">
+        {transferPackages.map((pkg) => (
+          <article class="pkg-card reveal">
+            <div class="pkg-card__media">
+              <Photo
+                name={pkg.image}
+                alt={pkg.name}
+                widths={[480, 800, 1100]}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                position={pkg.position}
+              />
+            </div>
+            <div class="pkg-card__body">
+              <p class="micro gold">{pkg.level}</p>
+              <p class="pkg-card__price mt-2">
+                {kes(pkg.price)}
+                <span class="approx">{usd(pkg.price)} · per {pkg.unit}</span>
+              </p>
+              <h3>{pkg.name}</h3>
+              <p>{pkg.lead}</p>
+              <p class="small mt-2">
+                {pkg.vehicle}
+                {pkg.cap ? ` · ${pkg.cap}` : ` · Up to ${pkg.max} guests`}
+              </p>
+              <ul class="check-list mt-3">
+                <li>Professional driver</li>
+                <li>Comfortable tourist vehicle</li>
+                <li>Pick-up from JKIA, Wilson Airport, Nairobi or Nanyuki</li>
+                <li>Round trip or one way</li>
+                {pkg.unit === 'vehicle' && <li>Private vehicle for your group</li>}
+              </ul>
+              <div class="actions">
+                <a class="btn btn--line btn--small" href="/book/">Book this transfer</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="small mt-4">
+        Shared transfers are priced per person; private transfers are priced per vehicle. Larger
+        groups may need more than one private vehicle. US dollar figures are approximate at 1 USD =
+        KES 128.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="reveal">
+        <p class="eyebrow">Practical</p>
+        <h2>What to send us</h2>
+        <ul class="check-list mt-3">
+          <li>Arrival and departure dates</li>
+          <li>Flight number and airport</li>
+          <li>Number of guests and luggage</li>
+          <li>Pick-up point and drop-off point</li>
+          <li>Whether you want a round trip or one way</li>
+          <li>Any child seats or accessibility requirements</li>
+        </ul>
+        <p class="small mt-4">
+          We will confirm the vehicle, meeting point, timing and price before you pay. For
+          helicopter or VIP convoy arrivals, see the dedicated arrival pages.
+        </p>
+        <div class="actions mt-4">
+          <a class="btn" href="/arrivals/helicopter/">Helicopter arrivals</a>
+          <a class="btn btn--line" href="/arrivals/vip-road/">VIP road arrivals</a>
+        </div>
+      </div>
+      <div class="media-frame media-frame--wide reveal reveal-delay-1">
+        <Photo name="scenic-3" alt="Scenic road journey in Kenya" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="Transfer questions" center />
+      <FaqList items={transferFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand
+    image="privsafari-3"
+    eyebrow="Transfers"
+    title="Met at the airport. Driven to the ranch."
+    text="Send us your flight details and group size. We will confirm the vehicle, the meeting point and a clear transfer quote."
+    ctaLabel="Book a transfer"
+    ctaHref="/book/" imageAlt="Private safari vehicle at Acacia Ranch" />
+</Base>

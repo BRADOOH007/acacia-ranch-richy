@@ -1,0 +1,42 @@
+---
+import Photo from './Photo.astro';
+import type { Suite } from '../data/suites';
+import { kes } from '../lib/format';
+
+interface Props {
+  suite: Suite;
+  delay?: number;
+}
+
+const { suite, delay } = Astro.props;
+const from = Math.min(...suite.rates.map((rate) => rate.hb));
+const href = `/stay/${suite.slug}/`;
+---
+
+<article class={`suite-card reveal${delay ? ` reveal-delay-${delay}` : ''}`}>
+  <a class="suite-card__media" href={href} aria-label={`View ${suite.name}`} tabindex="-1">
+    <Photo
+      name={suite.image}
+      alt={suite.name}
+      widths={[420, 720, 1000]}
+      sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      position={suite.position}
+    />
+    <span class="suite-card__badge" aria-hidden="true">Level {suite.level} · {suite.className}</span>
+    <span class="suite-card__price" aria-hidden="true">
+      <b>From {kes(from)}</b>
+      per night · half board
+    </span>
+  </a>
+  <div class="suite-card__body">
+    <h3><a href={href}>{suite.shortName}</a></h3>
+    <p>{suite.summary}</p>
+    <div class="suite-card__meta">
+      <span>{suite.rates.length > 1 ? `${suite.rates.length} configurations` : `${suite.rates[0].adults} adults`}</span>
+      <span class="suite-card__actions">
+        <a class="link-arrow" href={href}>Explore</a>
+        <a class="link-arrow" href={`/book/?suite=${suite.slug}`}>Book</a>
+      </span>
+    </div>
+  </div>
+</article>

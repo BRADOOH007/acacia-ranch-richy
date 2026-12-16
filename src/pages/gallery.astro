@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Gallery from '../components/Gallery.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const title = 'Gallery | Acacia Ranch, Laikipia';
+const description =
+  'A visual tour of Acacia Ranch: the suites, celebrations, experiences, arrivals and the Laikipia landscape. Tap any image to view it larger.';
+
+const sections = [
+  {
+    id: 'suites',
+    title: 'Suites & interiors',
+    items: [
+      { name: 'royal-1', alt: 'The Royal Grand Suite at Acacia Ranch', caption: 'Royal Grand Suite' },
+      { name: 's1-living', alt: 'Presidential Residence living room', caption: 'Presidential Residence' },
+      { name: 'skyview-1', alt: 'Skyview Penthouse suite', caption: 'Skyview Penthouse' },
+      { name: 'executive-2', alt: 'Executive Mountain View suite', caption: 'Executive Mountain View' },
+      { name: 'signature-3', alt: 'Signature Luxury Suite', caption: 'Signature Luxury Suite' },
+      { name: 'deluxe-2', alt: 'Deluxe Retreat Suite', caption: 'Deluxe Retreat Suite' },
+      { name: 'bathtub', alt: 'Freestanding bathtub at Acacia Ranch', caption: 'Spa bathrooms' },
+      { name: 'pool', alt: 'Indoor swimming pool at Acacia Ranch', caption: 'Indoor pool' },
+      { name: 'vanity', alt: 'Dressing area in a suite', caption: 'Dressing area' },
+      { name: 'suite-bedroom', alt: 'Suite bedroom at Acacia Ranch', caption: 'Suite bedroom' },
+      { name: 'royal-6', alt: 'Stone fireplace and bathtub in the Royal Grand Suite', caption: 'Stone & glass' },
+      { name: 'suite-tub-bed', alt: 'Freestanding bath beside the bed', caption: 'Bath with a view' },
+    ],
+  },
+  {
+    id: 'celebrations',
+    title: 'Celebrations',
+    items: [
+      { name: 'bday-2', alt: 'Birthday celebration styling', caption: 'Birthdays' },
+      { name: 'sbday-3', alt: 'Signature birthday setup', caption: 'Signature birthday' },
+      { name: 'rbday-2', alt: 'Royal birthday celebration', caption: 'Royal birthday' },
+      { name: 'tlove-2', alt: 'Anniversary styling for two', caption: 'Anniversaries' },
+      { name: 'fyours-2', alt: 'Forever Yours anniversary setup', caption: 'Forever Yours' },
+      { name: 'eternal-3', alt: 'Eternal Romance anniversary dinner', caption: 'Eternal Romance' },
+      { name: 'sweet-1', alt: 'Sweet Beginnings honeymoon setup', caption: 'Honeymoons' },
+      { name: 'paradise-1', alt: 'Love in Paradise honeymoon setup', caption: 'Love in Paradise' },
+      { name: 'everafter-1', alt: 'Royal Ever After honeymoon setup', caption: 'Royal Ever After' },
+    ],
+  },
+  {
+    id: 'experiences',
+    title: 'Experiences',
+    items: [
+      { name: 'nightatv-3', alt: 'Night ATV trail at Acacia Ranch', caption: 'Night ATV drive' },
+      { name: 'balloon-2', alt: 'Hot air balloon flight at sunrise', caption: 'Hot air balloon' },
+      { name: 'horse-2', alt: 'Horse riding on the ranch', caption: 'Horse riding' },
+      { name: 'archery-2', alt: 'Archery at Acacia Ranch', caption: 'Archery' },
+      { name: 'zip-4', alt: 'Zip lining at Acacia Ranch', caption: 'Zip lining' },
+      { name: 'paintball-3', alt: 'Paintball at Acacia Ranch', caption: 'Paintball' },
+      { name: 'range-2', alt: 'Shooting range session', caption: 'Shooting range' },
+      { name: 'picnic-3', alt: 'Bush picnic setup', caption: 'Bush picnic' },
+      { name: 'bonfire-2', alt: 'Bonfire at Acacia Ranch', caption: 'Bonfire' },
+      { name: 'farm-2', alt: 'Farm visit at Acacia Ranch', caption: 'Farm visit' },
+      { name: 'photo-1', alt: 'Scenic photography on the ranch', caption: 'Scenic photography' },
+      { name: 'gamedrive-3', alt: 'Game drive in Laikipia', caption: 'Game drives' },
+    ],
+  },
+  {
+    id: 'arrivals',
+    title: 'Arrivals',
+    items: [
+      { name: 'romsky-4', alt: 'Romantic helicopter arrival', caption: 'Romantic Sky Escape' },
+      { name: 'prestsky-3', alt: 'Prestige helicopter arrival', caption: 'Prestige Sky Voyage' },
+      { name: 'pressky-2', alt: 'Presidential helicopter arrival', caption: 'Presidential Sky Arrival' },
+      { name: 'royalroad-4', alt: 'Royal VIP convoy', caption: 'Royal VIP Convoy' },
+      { name: 'presroad-4', alt: 'Presidential convoy', caption: 'Presidential Convoy' },
+      { name: 'eliteroad-5', alt: 'Elite diplomatic-style arrival', caption: 'Elite VIP' },
+      { name: 'scenic-2', alt: 'Scenic tourist transfer', caption: 'Scenic Explorer' },
+      { name: 'privsafari-4', alt: 'Private safari transfer', caption: 'Private Safari Arrival' },
+    ],
+  },
+  {
+    id: 'ranch',
+    title: 'The ranch',
+    items: [
+      { name: 'giraffe-zebra', alt: 'Giraffe and zebra at Acacia Ranch', caption: 'Wildlife at the ranch' },
+      { name: 'firepit-swing', alt: 'Fire pit and swing beside the pond', caption: 'Fire pit & swing' },
+      { name: 'fireplace-swing', alt: 'Fireplace and swing at the ranch', caption: 'Fireplace & swing' },
+      { name: 'deck', alt: 'Outdoor deck at Acacia Ranch', caption: 'The deck' },
+      { name: 'jacuzzi', alt: 'Private jacuzzi overlooking the hills', caption: 'Private jacuzzi' },
+      { name: 'fireplace-view', alt: 'Fireplace with a view', caption: 'Fireplace view' },
+      { name: 's4-bedroom', alt: 'Bedroom in the Presidential Residence', caption: 'Presidential bedroom' },
+      { name: 'suite-wide', alt: 'Suite with a stone fireplace and open bathtub', caption: 'Suite wide view' },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} image="/og/gallery.jpg">
+  <PageHero
+    eyebrow="Gallery"
+    title="A sense of the place."
+    description="Stone, timber, wide sky and a landscape that changes by the hour. A visual tour of the suites, celebrations, experiences and arrivals."
+    image="jacuzzi"
+    imageAlt="Private jacuzzi at Acacia Ranch"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Gallery', href: '/gallery/' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <nav class="gallery-nav" aria-label="Gallery sections">
+        {sections.map((section) => (
+          <a href={`#${section.id}`}>{section.title}</a>
+        ))}
+      </nav>
+
+      {sections.map((section, index) => (
+        <div class="gallery-section" id={section.id}>
+          <SectionHead
+            eyebrow={String(index + 1).padStart(2, '0')}
+            title={section.title}
+            as="h2"
+          />
+          <Gallery items={section.items} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand
+    image="royal-6"
+    eyebrow="Gallery"
+    title="Come and see it for yourself."
+    text="Photographs only go so far. Send us your dates and we will help you plan the stay."
+    ctaLabel="Book your stay"
+    ctaHref="/book/" imageAlt="Suite deck and hillside views at Acacia Ranch" />
+</Base>

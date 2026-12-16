@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { gameDrives } from '../../data/experiences';
+import { faqs } from '../../data/faqs';
+import { kes, usd } from '../../lib/format';
+
+const title = 'Game Drives in Laikipia | Acacia Ranch';
+const description =
+  'Guided game drives from Acacia Ranch, Laikipia: shared half-day from KES 4,500 pp, private full-day drives from KES 30,000 per vehicle, with guides.';
+
+const driveSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Game drive packages at Acacia Ranch',
+  itemListElement: gameDrives.map((drive, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: drive.name,
+    description: drive.summary,
+  })),
+};
+
+const driveFaqs = [faqs[1], faqs[10], faqs[13]];
+---
+
+<Base title={title} description={description} image="/og/experiences.jpg" jsonLd={[driveSchema]}>
+  <PageHero
+    eyebrow="Experiences · Wildlife"
+    title="Game drives across Laikipia."
+    description="Shared or private, half-day or full-day. A professional driver-guide, a comfortable safari vehicle and the freedom to stop when something is worth watching."
+    image="gamedrive-2"
+    imageAlt="Game drive vehicle on the Laikipia plains"
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Experiences', href: '/experiences/' },
+      { label: 'Game Drives', href: '/experiences/game-drives/' },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Add a game drive</a>
+      <a class="btn btn--ghost" href="#packages">See packages</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">Wildlife, unhurried</p>
+        <h2>The landscape does the talking.</h2>
+        <p class="lead mt-3">
+          A game drive from the ranch is not a tick-list. It is a slow read of a working landscape:
+          tracks in the dust, birds on the move, herds in the distance and the small dramas between
+          them.
+        </p>
+        <p>
+          Drives are led by professional driver-guides in comfortable safari vehicles. Choose a shared
+          half day if you are travelling simply, a private vehicle if you would rather set your own
+          pace, or a full day with a picnic lunch if you want to go further.
+        </p>
+        <p>
+          Mornings are usually best for wildlife and light. Full-day drives allow a wider sweep of the
+          conservancy and a proper stop for lunch.
+        </p>
+        <div class="fact-row mt-4">
+          <div><b>4</b><span>Drive options</span></div>
+          <div><b>3–8 hrs</b><span>Duration</span></div>
+          <div><b>6</b><span>Guests per private vehicle</span></div>
+          <div><b>From {kes(4500)}</b><span>Per person</span></div>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="gamedrive-3" alt="Wildlife on the Laikipia plains near Acacia Ranch" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">Guided wildlife viewing · Laikipia</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="packages">
+    <div class="container">
+      <SectionHead
+        eyebrow="Packages"
+        title="Four ways to go out"
+        intro="Prices are in Kenyan Shillings. Conservancy or park entry fees are charged separately where applicable."
+      />
+
+      <div class="grid grid--2">
+        {gameDrives.map((drive, index) => (
+          <article class="pkg-card reveal">
+            <div class="pkg-card__media">
+              <Photo
+                name={`gamedrive-${index + 1}`}
+                alt={drive.name}
+                widths={[480, 800, 1100]}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+            <div class="pkg-card__body">
+              <p class="pkg-card__price">
+                {kes(drive.price)}
+                <span class="approx">{usd(drive.price)} · {drive.unit}</span>
+              </p>
+              <h3>{drive.name}</h3>
+              <p>{drive.summary}</p>
+              <p class="small mt-2">{drive.duration} · {drive.capacity}</p>
+              <ul class="check-list mt-3">
+                {drive.includes.map((item) => <li>{item}</li>)}
+              </ul>
+              <div class="actions">
+                <a class="btn btn--line btn--small" href="/book/">Add to booking</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="small mt-4">
+        A private vehicle takes up to six guests. For larger groups we can arrange additional
+        vehicles; tell us the group size and we will calculate the vehicles needed.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="reveal">
+        <p class="eyebrow">Practical</p>
+        <h2>Making the most of the drive</h2>
+        <ul class="steps mt-3">
+          <li>
+            <h3>Go early</h3>
+            <p>Morning drives catch the best light and the most active wildlife. Afternoon drives finish with the golden hour.</p>
+          </li>
+          <li>
+            <h3>Bring layers</h3>
+            <p>Laikipia mornings are cool. A warm jacket, sun protection and closed shoes make the drive more comfortable.</p>
+          </li>
+          <li>
+            <h3>Tell us what interests you</h3>
+            <p>Birds, photography, big game or simply being out. The guide will shape the route around what you care about.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="media-frame media-frame--wide reveal reveal-delay-1">
+        <Photo name="gamedrive-4" alt="Safari vehicle and wildlife in Laikipia" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="Game drive questions" center />
+      <FaqList items={driveFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand
+    image="gamedrive-5"
+    eyebrow="Game drives"
+    title="Take the long way round."
+    text="Send us your dates and group size and we will recommend a shared or private drive, with a clear quote and timing."
+    ctaLabel="Enquire about game drives"
+    ctaHref="/book/" imageAlt="Safari vehicle on a game drive near Acacia Ranch" />
+</Base>

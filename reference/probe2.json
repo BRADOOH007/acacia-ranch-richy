@@ -1,0 +1,146 @@
+{
+  "orig": {
+    "cardH": 708,
+    "bodyH": 288,
+    "bodyPad": "26px 24px 28px",
+    "bodyGap": "normal",
+    "bodyJustify": "normal",
+    "h3": {
+      "h": 58,
+      "top": 3758,
+      "mt": "0px",
+      "mb": "8px",
+      "lh": "29.04px",
+      "fs": "26.4px",
+      "pad": "0px",
+      "flex": "0 1 auto"
+    },
+    "p": {
+      "h": 101,
+      "top": 3824,
+      "mt": "0px",
+      "mb": "0px",
+      "lh": "26.04px",
+      "fs": "14.88px",
+      "pad": "0px",
+      "flex": "1 1 0%"
+    },
+    ".acts": {
+      "h": 47,
+      "top": 3945,
+      "mt": "20px",
+      "mb": "0px",
+      "lh": "28px",
+      "fs": "16px",
+      "pad": "0px",
+      "flex": "0 1 auto"
+    },
+    ".acts .btn": {
+      "h": 47,
+      "top": 3945,
+      "mt": "0px",
+      "mb": "0px",
+      "lh": "21.28px",
+      "fs": "12.16px",
+      "pad": "12px 10px",
+      "flex": "1 1 0%"
+    },
+    ".acts .btn.line": {
+      "h": 47,
+      "top": 3945,
+      "mt": "0px",
+      "mb": "0px",
+      "lh": "21.28px",
+      "fs": "12.16px",
+      "pad": "12px 10px",
+      "flex": "1 1 0%"
+    },
+    "actsChildren": [
+      {
+        "t": "A",
+        "cls": "btn line",
+        "h": 47,
+        "text": "View Details"
+      },
+      {
+        "t": "A",
+        "cls": "btn",
+        "h": 47,
+        "text": "Book Now"
+      }
+    ],
+    "teamHead": "<div class=\"eyebrow\">Corporate Team Building Packages 2026/2027</div><h2>Team Building at Ol Jojori Ranch</h2><div class=\"motto\">Bond • Engage • Motivate • Achieve</div><p>Experience corporate team building at Ol Jojori Ranch, where adventure, teamwork and nature come together. Our professionally curated packages are designed to strengthen collaboration, improve communication, inspire leadership and create lasting team memories.</p>"
+  },
+  "local": {
+    "cardH": 688,
+    "bodyH": 268,
+    "bodyPad": "26px 24px 28px",
+    "bodyGap": "normal",
+    "bodyJustify": "normal",
+    "h3": {
+      "h": 58,
+      "top": 3378,
+      "mt": "0px",
+      "mb": "8px",
+      "lh": "29.04px",
+      "fs": "26.4px",
+      "pad": "0px",
+      "flex": "0 1 auto"
+    },
+    "p": {
+      "h": 101,
+      "top": 3444,
+      "mt": "0px",
+      "mb": "0px",
+      "lh": "26.04px",
+      "fs": "14.88px",
+      "pad": "0px",
+      "flex": "1 1 0%"
+    },
+    ".acts": {
+      "h": 47,
+      "top": 3545,
+      "mt": "0px",
+      "mb": "0px",
+      "lh": "28px",
+      "fs": "16px",
+      "pad": "0px",
+      "flex": "0 1 auto"
+    },
+    ".acts .btn": {
+      "h": 47,
+      "top": 3545,
+      "mt": "0px",
+      "mb": "0px",
+      "lh": "21.28px",
+      "fs": "12.16px",
+      "pad": "12px 10px",
+      "flex": "1 1 0%"
+    },
+    ".acts .btn.line": {
+      "h": 47,
+      "top": 3545,
+      "mt": "0px",
+      "mb": "0px",
+      "lh": "21.28px",
+      "fs": "12.16px",
+      "pad": "12px 10px",
+      "flex": "1 1 0%"
+    },
+    "actsChildren": [
+      {
+        "t": "A",
+        "cls": "btn line",
+        "h": 47,
+        "text": "View Details"
+      },
+      {
+        "t": "A",
+        "cls": "btn",
+        "h": 47,
+        "text": "Book Now"
+      }
+    ],
+    "teamHead": " <div class=\"eyebrow\">Corporate Team Building Packages 2026/2027</div> <h2>Team Building at Ol Jojori Ranch</h2> <div class=\"motto\">Bond • Engage • Motivate • Achieve</div> <p>Experience corporate team building at Ol Jojori Ranch, where adventure, teamwork and nature come together. Our professionally curated packages are designed to strengthen collaboration, improve communication, inspire leadership and create lasting team memories.</p> "
+  }
+}

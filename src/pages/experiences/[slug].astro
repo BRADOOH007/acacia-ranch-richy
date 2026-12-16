@@ -1,0 +1,223 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Gallery from '../../components/Gallery.astro';
+import ExperienceCard from '../../components/ExperienceCard.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { experiences } from '../../data/experiences';
+import type { Experience } from '../../data/experiences';
+import type { Faq } from '../../data/faqs';
+import { site } from '../../data/site';
+import { kes } from '../../lib/format';
+
+export function getStaticPaths() {
+  return experiences.map((experience) => ({
+    params: { slug: experience.slug },
+    props: { experience },
+  }));
+}
+
+interface Props {
+  experience: Experience;
+}
+
+const { experience } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const related = experiences
+  .filter((item) => item.slug !== experience.slug)
+  .sort((a, b) => Number(b.category === experience.category) - Number(a.category === experience.category))
+  .slice(0, 3);
+
+const galleryItems = experience.gallery.slice(0, 9).map((name, index) => ({
+  name,
+  alt: `${experience.name} — view ${index + 1}`,
+  caption: index === 0 ? experience.name : undefined,
+}));
+
+const experienceFaqs: Faq[] = [
+  {
+    q: `Can I add the ${experience.name} to a suite booking?`,
+    a: 'Yes. Experiences are added to your stay and quoted alongside your accommodation. Tell us which experience you would like when you enquire and we will confirm availability for your dates.',
+  },
+  {
+    q: 'What happens if the weather is unsuitable?',
+    a: 'Outdoor experiences depend on conditions. If an activity cannot run safely, the team will offer an alternative time or experience. Weather-sensitive arrangements are confirmed with you before payment.',
+  },
+  {
+    q: 'How do I pay and confirm?',
+    a: 'Prices are in Kenyan Shillings. Bookings are confirmed on WhatsApp once payment is received, and our team shares the M-Pesa details with your booking summary.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: experience.name,
+  description: experience.summary,
+  serviceType: 'Ranch experience',
+  url: canonical,
+  provider: { '@id': `${site.url}/#resort` },
+  areaServed: { '@type': 'Place', name: 'Laikipia County, Kenya' },
+  offers: {
+    '@type': 'Offer',
+    price: experience.price,
+    priceCurrency: 'KES',
+    availability: 'https://schema.org/InStock',
+    url: canonical,
+    description: experience.priceLabel ?? `From ${kes(experience.price)} ${experience.unit}`,
+  },
+};
+---
+
+<Base
+  title={experience.seoTitle}
+  description={experience.seoDescription}
+  image="/og/experiences.jpg"
+  imageAlt={experience.name}
+  jsonLd={[serviceSchema]}
+>
+  <PageHero
+    eyebrow={experience.badge ?? 'Ranch experience'}
+    title={experience.name}
+    description={experience.summary}
+    image={experience.image}
+    imageAlt={experience.name}
+    position={experience.position}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Experiences', href: '/experiences/' },
+      { label: experience.name },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Add to my stay</a>
+      <a class="btn btn--ghost" href="#included">What's included</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">The experience</p>
+        <h2>{experience.name}</h2>
+        {experience.intro.map((paragraph, index) => (
+          <p class={index === 0 ? 'lead mt-3' : ''}>{paragraph}</p>
+        ))}
+        <div class="fact-row mt-4">
+          <div><b>{kes(experience.price)}</b><span>{experience.unit}</span></div>
+          <div><b>{experience.duration}</b><span>Timing</span></div>
+          <div><b>{experience.includes.length}</b><span>Inclusions</span></div>
+        </div>
+        {experience.priceLabel && <p class="small mt-3">{experience.priceLabel}</p>}
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Enquire</a>
+          <a class="btn btn--line" href="/experiences/">All experiences</a>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo
+            name={experience.gallery[1] ?? experience.image}
+            alt={experience.name}
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 1024px) 100vw, 48vw"
+            position={experience.position}
+          />
+        </div>
+        <p class="art__caption">{experience.name} · Acacia Ranch</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="included">
+    <div class="container">
+      <div class="grid grid--2">
+        <div class="reveal">
+          <p class="eyebrow">Included</p>
+          <h2>What's part of it</h2>
+          <ul class="check-list mt-3">
+            {experience.includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <p class="eyebrow">Good to know</p>
+          <h2>Before you book</h2>
+          <ul class="check-list mt-3">
+            {experience.goodToKnow.map((item) => <li>{item}</li>)}
+          </ul>
+          {experience.priceLabel && <p class="note-box mt-4">{experience.priceLabel}</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {experience.schedule && (
+    <section class="section">
+      <div class="container split">
+        <div class="reveal">
+          <p class="eyebrow">Timing</p>
+          <h2>How the experience runs</h2>
+          <p class="lead mt-3">
+            A rough shape of the session. Exact timings are confirmed with your booking, and the
+            team will adapt to the weather and the group.
+          </p>
+        </div>
+        <div class="timeline reveal reveal-delay-1">
+          {experience.schedule.map(([time, detail]) => (
+            <div>
+              <span>{time}</span>
+              <p>{detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHead eyebrow="Gallery" title="A look at the experience" split>
+        <span class="tag">From {kes(experience.price)}</span>
+      </SectionHead>
+      <Gallery items={galleryItems} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="Keep exploring" title="Other experiences" split>
+        <a class="btn btn--line" href="/experiences/">All experiences</a>
+      </SectionHead>
+      <div class="card-grid">
+        {related.map((item) => (
+          <ExperienceCard
+            href={`/experiences/${item.slug}/`}
+            name={item.name}
+            image={item.image}
+            summary={item.summary}
+            meta={`${kes(item.price)} · ${item.unit}`}
+            sizes="(max-width: 760px) 100vw, 33vw"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="Experience questions" center />
+      <FaqList items={experienceFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand
+    image={experience.gallery[0]}
+    eyebrow={experience.name}
+    title="Add it to the stay."
+    text="Tell us your dates and how many guests are joining. We will confirm availability and include the experience in your quote."
+    ctaLabel="Enquire now"
+    ctaHref="/book/" imageAlt={`${experience.name} at Acacia Ranch`} />
+</Base>

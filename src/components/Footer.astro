@@ -1,0 +1,45 @@
+---
+import { footerColumns, site, contact } from '../data/site';
+
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/logo.png" alt={`${site.name} logo`} width="64" height="64" loading="lazy" />
+        <span class="brand__word">Acacia<small>Ranch · Laikipia</small></span>
+        <p>
+          An exclusive luxury retreat in the heart of Laikipia, Kenya. Beyond luxury. Beyond
+          expectations.
+        </p>
+        <div class="footer-contact">
+          <a href={contact.phoneHref}>{site.phoneDisplay}</a>
+          <span>{site.location}</span>
+        </div>
+      </div>
+
+      {footerColumns.map((col) => (
+        <div class="footer-col">
+          <p class="footer-col__title">{col.title}</p>
+          <ul>
+            {col.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {site.name}.</span>
+      <div class="footer-bottom-links">
+        <a href="/policies/privacy/">Privacy</a>
+        <a href="/policies/terms/">Terms</a>
+        <a href="/policies/cancellation/">Cancellation</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>

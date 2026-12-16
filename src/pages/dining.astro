@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import FaqList from '../components/FaqList.astro';
+import { mealPlans, perks } from '../data/suites';
+import { faqs } from '../data/faqs';
+
+const title = 'Dining & Meal Plans | Acacia Ranch, Laikipia';
+const description =
+  'Half board and full board dining at Acacia Ranch: breakfast, dinner and lunches, giraffe and zebra breakfasts, private dinners, picnics and bonfires.';
+
+const diningFaqs = [faqs[2], faqs[11], faqs[4]];
+
+const diningSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Dining at Acacia Ranch',
+  itemListElement: [
+    'Giraffe and zebra breakfast experience',
+    'Private candlelit dinner',
+    'Bush picnic',
+    'Bonfire evening',
+  ].map((name, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+  })),
+};
+---
+
+<Base title={title} description={description} image="/og/stay.jpg" jsonLd={[diningSchema]}>
+  <PageHero
+    eyebrow="Dining"
+    title="Long breakfasts, candlelit dinners."
+    description="Half board and full board, taken at your own pace. Breakfast with the wildlife nearby, lunch under the trees, dinner wherever you would like the table set."
+    image="fireplace-view"
+    imageAlt="Dining and fireplace setting at Acacia Ranch"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Dining', href: '/dining/' }]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan your stay</a>
+      <a class="btn btn--ghost" href="#plans">Meal plans</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">The table</p>
+        <h2>Food with a sense of place.</h2>
+        <p class="lead mt-3">
+          Meals at the ranch are unhurried by design. Breakfast can stretch into the morning;
+          dinner can be a private table for two or a long family gathering.
+        </p>
+        <p>
+          The kitchen works with the season and the setting. Half board includes breakfast and a
+          gourmet dinner. Full board adds lunch, and makes all twelve kids' activities complimentary
+          for the family.
+        </p>
+        <p>
+          Tell us about dietary requirements, allergies or preferences when you enquire. The kitchen
+          will plan around them, and will confirm what is possible before you arrive.
+        </p>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Enquire</a>
+          <a class="btn btn--line" href="/stay/">Suites & rates</a>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="deck" alt="Outdoor deck at Acacia Ranch" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">Breakfast, lunch and dinner · Acacia Ranch</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="plans">
+    <div class="container">
+      <SectionHead
+        eyebrow="Meal plans"
+        title="Half board or full board"
+        intro="Both are included in the suite rate. Choose the rhythm that suits the stay."
+        center
+      />
+      <div class="grid grid--2">
+        {mealPlans.map((plan) => (
+          <article class="mini-card reveal">
+            <p class="micro gold">{plan.short}</p>
+            <h3 class="mt-2">{plan.name}</h3>
+            <ul class="check-list mt-3">
+              {plan.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="small mt-3">{plan.note}</p>
+            <div class="actions mt-4">
+              <a class="link-arrow" href="/book/">Add {plan.short} to your stay</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="note-box mt-4">
+        <strong>Full Board:</strong> lunch is included and all twelve kids' activities are
+        complimentary. Half board guests and day visitors pay for kids' activities per child.
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="Dining moments"
+        title="Ways to set the table"
+        intro="A few of the ways guests choose to eat at the ranch. Each can be arranged with your stay."
+      />
+
+      <div class="grid grid--2">
+        <a class="exp-card" href="/experiences/bush-picnic/" style="text-decoration:none">
+          <Photo name="giraffe-zebra" alt="Giraffe and zebra near the ranch" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 50vw" />
+          <div class="exp-card__body">
+            <p class="micro">Breakfast</p>
+            <h3>Giraffe & zebra breakfast</h3>
+            <p>A signature ranch experience, included with selected suites and available with your stay.</p>
+          </div>
+        </a>
+        <a class="exp-card" href="/celebrations/anniversaries/" style="text-decoration:none">
+          <Photo name="eternal-2" alt="Private candlelit dinner setup" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 50vw" />
+          <div class="exp-card__body">
+            <p class="micro">Evening</p>
+            <h3>Private candlelit dinner</h3>
+            <p>A table set away from everyone else, with flowers, candlelight and a considered menu.</p>
+          </div>
+        </a>
+        <a class="exp-card" href="/experiences/bush-picnic/" style="text-decoration:none">
+          <Photo name="picnic-3" alt="Bush picnic setup at Acacia Ranch" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 50vw" />
+          <div class="exp-card__body">
+            <p class="micro">Daytime</p>
+            <h3>Bush picnic</h3>
+            <p>A blanket, a basket and up to four hours in the open country. From KES 3,500 per setup.</p>
+          </div>
+        </a>
+        <a class="exp-card" href="/experiences/bonfire/" style="text-decoration:none">
+          <Photo name="bonfire-2" alt="Bonfire setup at Acacia Ranch" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 50vw" />
+          <div class="exp-card__body">
+            <p class="micro">After dark</p>
+            <h3>Bonfire evening</h3>
+            <p>A private fire, seating and an enormous Laikipia sky. From KES 5,000 per setup.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container split split--reverse">
+      <div class="reveal">
+        <p class="eyebrow">Included with selected suites</p>
+        <h2>The little rituals.</h2>
+        <p class="lead mt-3">
+          Selected suites include a complimentary set of experiences and amenities, from a spa
+          massage voucher to wine tasting, seasonal fruit picking and the giraffe and zebra
+          breakfast.
+        </p>
+        <ul class="check-list check-list--2 mt-3">
+          {perks.slice(0, 8).map((perk) => <li>{perk}</li>)}
+        </ul>
+        <p class="small mt-4">
+          Inclusions vary by suite and are confirmed with your booking summary. Seasonal
+          availability may affect fruit picking and some outdoor experiences.
+        </p>
+        <div class="actions mt-4">
+          <a class="btn" href="/stay/">Compare suites</a>
+        </div>
+      </div>
+      <div class="media-frame media-frame--tall reveal reveal-delay-1">
+        <Photo name="suite-tub-bed" alt="Suite with freestanding bathtub at Acacia Ranch" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="Dining questions" center />
+      <FaqList items={diningFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand
+    image="fireplace-swing"
+    eyebrow="Dining"
+    title="Tell us how you like to eat."
+    text="Share your dates, dietary needs and any dining moments you have in mind. We will build them into your stay."
+    ctaLabel="Plan your stay"
+    ctaHref="/book/" imageAlt="Fireplace and swing at Acacia Ranch" />
+</Base>

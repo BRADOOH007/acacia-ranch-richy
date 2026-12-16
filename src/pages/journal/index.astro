@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { articles } from '../../data/journal';
+import { shortDate } from '../../lib/format';
+
+const title = 'The Journal | Acacia Ranch, Laikipia';
+const description =
+  'Notes from Laikipia: the best time to visit, how to get to the ranch, planning a luxury honeymoon in Kenya, corporate retreat checklists and the art of a slow adventure.';
+
+const [featured, ...rest] = articles;
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'The Acacia Ranch Journal',
+  description,
+  url: 'https://acaciaranch.co.ke/journal/',
+  blogPost: articles.map((article) => ({
+    '@type': 'BlogPosting',
+    headline: article.title,
+    datePublished: article.date,
+    url: `https://acaciaranch.co.ke/journal/${article.slug}/`,
+  })),
+};
+---
+
+<Base title={title} description={description} image="/og/journal.jpg" jsonLd={[blogSchema]}>
+  <PageHero
+    eyebrow="The Journal"
+    title="Notes from Laikipia."
+    description="Practical guides and quiet observations to help you plan a better stay — from the best months for the mountain to the details worth sending before you travel."
+    image="gamedrive-1"
+    imageAlt="The Laikipia landscape at Acacia Ranch"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'The Journal', href: '/journal/' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="Latest"
+        title={featured.title}
+        intro={featured.excerpt}
+        split
+      >
+        <a class="btn btn--line" href={`/journal/${featured.slug}/`}>Read the article</a>
+      </SectionHead>
+
+      <div class="split">
+        <a class="article-card" href={`/journal/${featured.slug}/`} style="text-decoration:none">
+          <div class="article-card__media">
+            <Photo name={featured.image} alt={featured.title} widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 50vw" />
+          </div>
+        </a>
+        <div class="reveal">
+          <p class="micro">{featured.category} · {featured.readTime} min read · {shortDate(featured.date)}</p>
+          <h2 class="mt-2">{featured.title}</h2>
+          <p class="lead mt-3">{featured.excerpt}</p>
+          <p>{featured.intro}</p>
+          <div class="actions mt-4">
+            <a class="btn" href={`/journal/${featured.slug}/`}>Read the guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHead
+        eyebrow="More reading"
+        title="From the journal"
+        intro="Guides to the landscape, the journey and the occasions worth planning for."
+      />
+      <div class="grid grid--2">
+        {rest.map((article) => (
+          <a class="article-card reveal" href={`/journal/${article.slug}/`}>
+            <div class="article-card__media">
+              <Photo name={article.image} alt={article.title} widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 50vw" />
+            </div>
+            <p class="micro">{article.category} · {article.readTime} min read</p>
+            <h3>{article.title}</h3>
+            <p>{article.excerpt}</p>
+            <p class="micro mt-2">{shortDate(article.date)}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    image="fireplace-view"
+    eyebrow="The Journal"
+    title="Read first. Then come and see."
+    text="If a particular article has started a plan, send us the dates. We will help you build the stay around it."
+    ctaLabel="Plan your stay"
+    ctaHref="/book/" imageAlt="Stone fireplace and open doors at Acacia Ranch" />
+</Base>

@@ -1,0 +1,185 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import PackageCard from '../../components/PackageCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { celebrationCategories, packagesByCategory } from '../../data/celebrations';
+import { kes } from '../../lib/format';
+
+const title = 'Celebrations in Laikipia | Acacia Ranch';
+const description =
+  'Birthdays, anniversaries and honeymoons at Acacia Ranch, Laikipia. Private dining, flowers, cake and photography from KES 15,000. Add to any stay.';
+
+const popular = [
+  packagesByCategory('birthdays')[1],
+  packagesByCategory('anniversaries')[1],
+  packagesByCategory('honeymoons')[1],
+];
+
+const categoryList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Celebrations at Acacia Ranch',
+  itemListElement: celebrationCategories.map((category, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: category.name,
+    url: `https://acaciaranch.co.ke/celebrations/${category.slug}/`,
+  })),
+};
+---
+
+<Base title={title} description={description} image="/og/celebrations.jpg" jsonLd={[categoryList]}>
+  <PageHero
+    eyebrow="Celebrations"
+    title="Make the occasion the reason for the trip."
+    description="Private dining, flowers, cake, music and photography — arranged end to end, and added to any suite booking."
+    image="eternal-1"
+    imageAlt="Anniversary celebration styling at Acacia Ranch"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Celebrations', href: '/celebrations/' }]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan a celebration</a>
+      <a class="btn btn--ghost" href="#packages">See packages</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">Occasions</p>
+        <h2>A celebration should feel like yours.</h2>
+        <p class="lead mt-3">
+          Not a cake wheeled into a restaurant, but your own corner of Laikipia: a table set where
+          nobody else can find you, flowers in the room, and the people who matter.
+        </p>
+        <p>
+          There are three collections — birthdays, anniversaries and honeymoons — each with three
+          levels of package. Choose one as written, or use it as a starting point. The team will
+          handle the styling, the timing and the small details.
+        </p>
+        <p>
+          Celebrations are added to a suite booking. If you are staying elsewhere, ask us about a day
+          celebration or a private dinner.
+        </p>
+        <div class="actions mt-4">
+          <a class="btn btn--line" href="/stay/">Browse suites</a>
+          <a class="link-arrow" href="/book/">Enquire</a>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="rbday-2" alt="Birthday celebration at Acacia Ranch" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">Celebrations, arranged with care</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHead
+        eyebrow="Collections"
+        title="Three occasions, three collections"
+        intro="Each collection has a classic, a signature and a VIP package. Start where it feels right."
+        center
+      />
+      <div class="grid grid--3">
+        {celebrationCategories.map((category) => (
+          <a class="exp-card" href={`/celebrations/${category.slug}/`} style="text-decoration:none">
+            <Photo name={category.image} alt={category.name} widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 33vw" />
+            <div class="exp-card__body">
+              <p class="micro">{category.eyebrow}</p>
+              <h3>{category.title}</h3>
+              <p>{category.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="How it works"
+        title="From idea to evening"
+        intro="A short, clear process. You bring the occasion; we take care of the rest."
+      />
+      <ol class="steps">
+        <li>
+          <h3>Tell us the occasion</h3>
+          <p>The date, the number of guests, the person being celebrated and anything they love — or would rather avoid.</p>
+        </li>
+        <li>
+          <h3>Choose a suite and package</h3>
+          <p>Pick the suite that suits the stay and the package that suits the evening. We can tailor either.</p>
+        </li>
+        <li>
+          <h3>Confirm the details</h3>
+          <p>We send a booking summary with the schedule, inclusions and total. Bookings are confirmed on WhatsApp once payment is received.</p>
+        </li>
+        <li>
+          <h3>Arrive and enjoy it</h3>
+          <p>The team sets up, hosts and coordinates. You keep your attention on the person and the moment.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="packages">
+    <div class="container">
+      <SectionHead
+        eyebrow="Most popular"
+        title="A signature package from each collection"
+        intro="The middle package in each collection is the one most often chosen: a little more theatre, without the full production."
+        split
+      >
+        <a class="btn btn--line" href="/celebrations/birthdays/">All packages</a>
+      </SectionHead>
+      <div class="card-grid">
+        {popular.map((pkg, index) => (
+          <PackageCard pkg={pkg} delay={Math.min(index + 1, 3)} />
+        ))}
+      </div>
+      <p class="small mt-4">
+        Packages start at {kes(15000)} and are priced per celebration, not per night. Suite
+        accommodation, meals, experiences and transfers are quoted separately.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="reveal">
+        <p class="eyebrow">Good to know</p>
+        <h2>The details that make it work</h2>
+        <ul class="check-list mt-3">
+          <li>Celebration packages are added to a suite booking.</li>
+          <li>Guest numbers are specified per package; additional guests can be quoted.</li>
+          <li>Menus, flowers and music can be tailored with advance notice.</li>
+          <li>Photography and video inclusions vary by package.</li>
+          <li>Tell us about dietary requirements, accessibility needs or surprises.</li>
+          <li>Book ahead for weekends and festive dates.</li>
+        </ul>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Start planning</a>
+          <a class="btn btn--line" href="/faq/">FAQs</a>
+        </div>
+      </div>
+      <div class="media-frame media-frame--tall reveal reveal-delay-1">
+        <Photo name="eternal-3" alt="Private celebration dinner at Acacia Ranch" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    image="everafter-1"
+    eyebrow="Celebrations"
+    title="Tell us who you are celebrating."
+    text="Share the date, the occasion and a little about the person. We will suggest a package and a suite, then confirm everything on WhatsApp."
+    ctaLabel="Plan a celebration"
+    ctaHref="/book/" imageAlt="Celebration setup at Acacia Ranch" />
+</Base>

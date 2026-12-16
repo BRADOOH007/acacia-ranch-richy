@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import PackageCard from '../../components/PackageCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import {
+  celebrationCategories,
+  packagesByCategory,
+  type CelebrationCategory,
+} from '../../data/celebrations';
+import { kes } from '../../lib/format';
+
+export function getStaticPaths() {
+  return celebrationCategories.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CelebrationCategory;
+}
+
+const { category } = Astro.props;
+const packages = packagesByCategory(category.slug);
+const others = celebrationCategories.filter((item) => item.slug !== category.slug);
+const from = Math.min(...packages.map((pkg) => pkg.price));
+
+const categorySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${category.name} at Acacia Ranch`,
+  itemListElement: packages.map((pkg, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: pkg.name,
+    url: `https://acaciaranch.co.ke/celebrations/${pkg.category}/${pkg.slug}/`,
+  })),
+};
+---
+
+<Base
+  title={category.seoTitle}
+  description={category.seoDescription}
+  image="/og/celebrations.jpg"
+  imageAlt={category.name}
+  jsonLd={[categorySchema]}
+>
+  <PageHero
+    eyebrow={category.eyebrow}
+    title={category.title}
+    description={category.description}
+    image={category.image}
+    imageAlt={category.name}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Celebrations', href: '/celebrations/' },
+      { label: category.name },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan {category.name.toLowerCase()}</a>
+      <a class="btn btn--ghost" href="#packages">See packages</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">{category.eyebrow}</p>
+        <h2>{category.name} at the ranch</h2>
+        <p class="lead mt-3">{category.intro}</p>
+        <p>
+          Each package below can be added to any suite booking. The classic option keeps things
+          intimate; the signature option adds atmosphere and more guests; the VIP option is the full
+          production.
+        </p>
+        <div class="fact-row mt-4">
+          <div><b>3</b><span>Packages</span></div>
+          <div><b>From {kes(from)}</b><span>Per celebration</span></div>
+          <div><b>Up to 10</b><span>Additional guests</span></div>
+        </div>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Enquire</a>
+          <a class="btn btn--line" href="/stay/">Pair with a suite</a>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name={packages[1].gallery[1] ?? packages[1].image} alt={`${category.name} styling at Acacia Ranch`} widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">{category.name} · Acacia Ranch</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="packages">
+    <div class="container">
+      <SectionHead
+        eyebrow="Packages"
+        title="Three levels of celebration"
+        intro="Every package includes styling, a personalised cake where listed, and a private setting. Choose by scale and atmosphere."
+      />
+      <div class="card-grid">
+        {packages.map((pkg, index) => (
+          <PackageCard pkg={pkg} delay={Math.min(index + 1, 3)} />
+        ))}
+      </div>
+      <p class="small mt-4">
+        Packages are priced per celebration and do not include suite accommodation. Guest numbers are
+        specified per package; additional guests can be quoted on request.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split split--reverse">
+      <div class="reveal">
+        <p class="eyebrow">Making it yours</p>
+        <h2>Start with the package. Finish with the details.</h2>
+        <p class="lead mt-3">
+          Menus, flowers, music and timing can all be adjusted. If the person being celebrated loves
+          saxophone, chocolate, a particular flower or a quiet table away from everyone, say so.
+        </p>
+        <p>
+          Tell us the ages, the number of guests and whether there is a surprise involved. We will
+          suggest the package that fits and confirm availability for your dates.
+        </p>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Plan your celebration</a>
+          <a class="btn btn--line" href="/contact/">Ask a question</a>
+        </div>
+      </div>
+      <div class="media-frame reveal reveal-delay-1">
+        <Photo name={packages[2].gallery[1] ?? packages[2].image} alt={`${category.name} detail at Acacia Ranch`} widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <SectionHead eyebrow="Also consider" title="Other celebrations" split>
+        <a class="btn btn--line" href="/celebrations/">All celebrations</a>
+      </SectionHead>
+      <div class="grid grid--2">
+        {others.map((item) => (
+          <a class="exp-card exp-card--wide" href={`/celebrations/${item.slug}/`} style="text-decoration:none">
+            <Photo name={item.image} alt={item.name} widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 50vw" />
+            <div class="exp-card__body">
+              <p class="micro">{item.eyebrow}</p>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    image={category.image}
+    eyebrow={category.name}
+    title={`A ${category.name.toLowerCase().replace(/s$/, '')} worth remembering.`}
+    text="Send us the date and the number of guests. We will recommend a package, pair it with the right suite and confirm everything on WhatsApp."
+    ctaLabel="Enquire now"
+    ctaHref="/book/" imageAlt={`${category.name} at Acacia Ranch`} />
+</Base>

@@ -1,0 +1,238 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ArrivalPackage from '../../components/ArrivalPackage.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { helicopterPackages } from '../../data/arrivals';
+import type { Faq } from '../../data/faqs';
+import { kes, usd } from '../../lib/format';
+
+const title = 'Helicopter Arrivals in Laikipia | Acacia Ranch';
+const description =
+  'Five helicopter arrivals at Acacia Ranch, Laikipia, from Robinson R44 to Airbus H145, with scenic Mount Kenya routing. From KES 357,000 per flight.';
+
+const from = Math.min(...helicopterPackages.map((pkg) => pkg.price));
+
+const heliFaqs: Faq[] = [
+  {
+    q: 'Where does the helicopter depart from?',
+    a: 'Departure is arranged around your arrival airport and the aircraft\'s operational requirements. Share your flight details and the team will confirm the departure point, timing and transfer before you book.',
+  },
+  {
+    q: 'How much luggage can we bring?',
+    a: 'Helicopter travel works best with light, soft luggage. Tell us the number of guests and bags when you enquire and we will confirm what the aircraft can comfortably carry.',
+  },
+  {
+    q: 'What happens if the weather is unsuitable?',
+    a: 'Helicopter flights are subject to weather and operational clearance. If conditions are not suitable, we will discuss the alternatives with you and confirm the arrangement before payment.',
+  },
+  {
+    q: 'Are the packages per person or per flight?',
+    a: 'Helicopter packages are priced per flight, not per person, and include the aircraft, the scenic routing and the arrival privileges listed for each level.',
+  },
+];
+
+const heliSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Helicopter arrival packages at Acacia Ranch',
+  itemListElement: helicopterPackages.map((pkg, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: pkg.name,
+    description: pkg.lead,
+    offers: {
+      '@type': 'Offer',
+      price: pkg.price,
+      priceCurrency: 'KES',
+    },
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: heliFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  image="/og/arrivals.jpg"
+  imageAlt="Helicopter arrival at Acacia Ranch"
+  jsonLd={[heliSchema, faqSchema]}
+>
+  <PageHero
+    eyebrow="The Signature Sky Collection"
+    title="Five levels of luxury. Five extraordinary arrivals."
+    description="From an intimate flight for two above Mount Kenya to a presidential arrival with a ceremonial welcome. Every level includes the flight, the scenery and a considered arrival."
+    image="prestsky-1"
+    imageAlt="Helicopter arriving at Acacia Ranch"
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Arrivals', href: '/arrivals/' },
+      { label: 'Helicopter Arrivals', href: '/arrivals/helicopter/' },
+    ]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan a helicopter arrival</a>
+      <a class="btn btn--ghost" href="#packages">See the five levels</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">By air</p>
+        <h2>The mountain, from above.</h2>
+        <p class="lead mt-3">
+          A helicopter arrival turns the journey into the first experience of the stay. Mount Kenya
+          appears on the horizon, the plateau opens out, and the ranch comes into view below.
+        </p>
+        <p>
+          The collection has five levels, each adding privileges and theatre: private transfers,
+          welcome drinks, floral arrangements, red-carpet receptions, photography, cinematic reels
+          and, at the top, a full presidential-style arrival.
+        </p>
+        <p>
+          Aircraft range from the three-guest Robinson R44 to the eight-guest Airbus H145. Packages
+          are priced per flight and are subject to weather and operational clearance.
+        </p>
+        <div class="fact-row mt-4">
+          <div><b>5</b><span>Levels</span></div>
+          <div><b>3–8</b><span>Guests</span></div>
+          <div><b>From {kes(from)}</b><span>Per flight</span></div>
+        </div>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Enquire</a>
+          <a class="btn btn--line" href="/arrivals/">All arrivals</a>
+        </div>
+      </div>
+      <div class="art reveal reveal-delay-1">
+        <div class="art__media">
+          <Photo name="romsky-3" alt="Scenic helicopter flight above Laikipia" widths={[480, 800, 1200]} sizes="(max-width: 1024px) 100vw, 48vw" />
+        </div>
+        <p class="art__caption">Scenic routing above Mount Kenya</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" id="packages">
+    <div class="container">
+      <SectionHead
+        eyebrow="The five levels"
+        title="Choose your arrival"
+        intro="Each level includes everything below it, plus its own privileges. Prices are per flight."
+      />
+      <div class="grid grid--2">
+        {helicopterPackages.map((pkg) => (
+          <ArrivalPackage
+            name={pkg.name}
+            level={pkg.level}
+            price={pkg.price}
+            unit="per flight"
+            image={pkg.image}
+            position={pkg.position}
+            lead={pkg.lead}
+            items={pkg.privileges}
+            meta={`${pkg.aircraft} · Up to ${pkg.max} guests`}
+            arrive={pkg.arrive}
+            imageAlt={pkg.name}
+          />
+        ))}
+      </div>
+      <p class="small mt-4">
+        Packages are cumulative: each level includes the privileges of the levels before it. US
+        dollar figures are approximate at 1 USD = KES 128. Final pricing and aircraft availability
+        are confirmed on WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="At a glance"
+        title="Aircraft & capacity"
+        intro="The right aircraft depends on group size, luggage and routing. We will recommend one with your quote."
+      />
+      <div class="table-scroll">
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Aircraft</th>
+              <th scope="col">Capacity</th>
+              <th scope="col" class="num">Price per flight</th>
+            </tr>
+          </thead>
+          <tbody>
+            {helicopterPackages.map((pkg) => (
+              <tr>
+                <td>
+                  {pkg.name}
+                  <small>{pkg.level}</small>
+                </td>
+                <td>{pkg.aircraft}</td>
+                <td>Up to {pkg.max} guests</td>
+                <td class="num">
+                  {kes(pkg.price)}
+                  <small>{usd(pkg.price)}</small>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>From flight details to landing</h2>
+        <ol class="steps mt-3">
+          <li>
+            <h3>Share your arrival</h3>
+            <p>Flight number, airport, date, guests and luggage. We confirm the routing and the aircraft.</p>
+          </li>
+          <li>
+            <h3>Choose a level</h3>
+            <p>Select the privileges that suit the occasion. We send one clear summary with the schedule and price.</p>
+          </li>
+          <li>
+            <h3>Arrive</h3>
+            <p>The flight, reception and transfer to the ranch are coordinated. Weather is monitored in the days before.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="media-frame media-frame--wide reveal reveal-delay-1">
+        <Photo name="execsky-2" alt="Helicopter transfer over the Kenyan landscape" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container-narrow">
+      <SectionHead eyebrow="Good to know" title="Helicopter questions" center />
+      <FaqList items={heliFaqs} openFirst />
+    </div>
+  </section>
+
+  <CtaBand
+    image="pres2-1"
+    eyebrow="Helicopter arrivals"
+    title="Make an entrance."
+    text="Send us your flight details and the level you have in mind. We will confirm the aircraft, the routing and the full arrival experience."
+    ctaLabel="Plan a helicopter arrival"
+    ctaHref="/book/" imageAlt="Helicopter arrival at Acacia Ranch" />
+</Base>

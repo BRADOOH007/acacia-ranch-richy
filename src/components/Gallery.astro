@@ -1,0 +1,25 @@
+---
+import Photo from './Photo.astro';
+
+export interface GalleryItem {
+  name: string;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  items: GalleryItem[];
+  sizes?: string;
+}
+
+const { items, sizes = '(max-width: 760px) 50vw, (max-width: 1024px) 33vw, 30vw' } = Astro.props;
+---
+
+<div class="gallery-grid" data-gallery>
+  {items.map((item) => (
+    <figure>
+      <Photo name={item.name} alt={item.alt} widths={[400, 720, 1000]} sizes={sizes} />
+      {item.caption && <figcaption>{item.caption}</figcaption>}
+    </figure>
+  ))}
+</div>

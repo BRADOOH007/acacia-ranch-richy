@@ -1,0 +1,34 @@
+---
+import Photo from './Photo.astro';
+
+interface Props {
+  href: string;
+  name: string;
+  image: string;
+  summary?: string;
+  meta?: string;
+  alt?: string;
+  wide?: boolean;
+  sizes?: string;
+}
+
+const {
+  href,
+  name,
+  image,
+  summary,
+  meta,
+  alt,
+  wide = false,
+  sizes = '(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw',
+} = Astro.props;
+---
+
+<a class={`exp-card${wide ? ' exp-card--wide' : ''}`} href={href}>
+  <Photo name={image} alt={alt ?? name} widths={[520, 880, 1300]} sizes={sizes} />
+  <div class="exp-card__body">
+    {meta && <p class="micro">{meta}</p>}
+    <h3>{name}</h3>
+    {summary && <p>{summary}</p>}
+  </div>
+</a>

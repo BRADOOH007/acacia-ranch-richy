@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Photo from '../components/Photo.astro';
+import { site, contact } from '../data/site';
+
+const title = 'Contact & Enquiries | Acacia Ranch, Laikipia';
+const description =
+  'Contact Acacia Ranch in Naro Moru, Laikipia. Call or WhatsApp 0754677223 for availability, suites, celebrations, experiences, transfers and corporate retreats.';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Acacia Ranch',
+  description,
+  mainEntity: { '@id': `${site.url}/#resort` },
+};
+---
+
+<Base title={title} description={description} image="/og/contact.jpg" jsonLd={[contactSchema]}>
+  <PageHero
+    eyebrow="Contact"
+    title="Let's plan the stay."
+    description="Tell us the dates, the occasion and who is travelling. We reply with availability, a considered recommendation and a clear quote — usually on WhatsApp."
+    image="deck"
+    imageAlt="The deck at Acacia Ranch"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' }]}
+  >
+    <div class="actions">
+      <a class="btn" href={contact.whatsappHref} target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn btn--ghost" href={contact.phoneHref}>Call {site.phoneDisplay}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <SectionHead eyebrow="Reach us" title="Direct lines" as="h2" />
+
+        <div class="contact-card">
+          <h3>Bookings</h3>
+          <p><a href={contact.phoneHref}>{site.phoneDisplay}</a></p>
+          <p><a href={contact.whatsappHref} target="_blank" rel="noopener">WhatsApp the ranch</a></p>
+        </div>
+
+        <div class="contact-card">
+          <h3>Location</h3>
+          <p>{site.location}</p>
+          <p>In the Mount Kenya region, north of Nairobi.</p>
+        </div>
+
+        <div class="contact-card">
+          <h3>Bookings & payment</h3>
+          <p>Bookings are confirmed on WhatsApp once payment is received. We share the M-Pesa payment details with your booking summary.</p>
+        </div>
+
+        <div class="contact-card">
+          <h3>Celebrations, groups & corporate</h3>
+          <p>Tell us the occasion, the number of guests and any timing constraints. We will suggest a package and a suite.</p>
+        </div>
+
+        <div class="map-note mt-4">
+          <h3>Getting here</h3>
+          <p>
+            Around three hours by road from Nairobi, or a short flight to the region followed by a
+            transfer. Helicopter and VIP road arrivals can be arranged directly with the ranch.
+          </p>
+          <div class="actions mt-3">
+            <a class="link-arrow" href="/arrivals/">Arrivals & transfers</a>
+            <a class="link-arrow" href="/journal/how-to-get-to-acacia-ranch/">Travel guide</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal reveal-delay-1">
+        <EnquiryForm subject="A stay at Acacia Ranch" heading="Send an enquiry" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">Before you write</p>
+        <h2>A few details help.</h2>
+        <p class="lead mt-3">
+          The more we know, the more useful the first reply can be. None of it is compulsory — send
+          what you have.
+        </p>
+        <ul class="check-list check-list--2 mt-3">
+          <li>Your dates, or the month you have in mind</li>
+          <li>Number of adults and children</li>
+          <li>The occasion, if there is one</li>
+          <li>Preferred suite or board basis</li>
+          <li>Flight details, if you are flying</li>
+          <li>Dietary or accessibility requirements</li>
+        </ul>
+        <div class="actions mt-4">
+          <a class="btn" href="/book/">Use the booking form</a>
+          <a class="btn btn--line" href="/faq/">Read the FAQs</a>
+        </div>
+      </div>
+      <div class="media-frame media-frame--wide reveal reveal-delay-1">
+        <Photo name="privsafari-1" alt="Private transfer vehicle at Acacia Ranch" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead
+        eyebrow="Quick links"
+        title="Where to next"
+        intro="A few pages that answer the most common questions."
+        center
+      />
+      <div class="grid grid--4">
+        <a class="mini-card" href="/stay/" style="text-decoration:none">
+          <p class="micro gold">Stay</p>
+          <h3 class="mt-2">Suites & rates</h3>
+          <p class="mt-2">Six suites, half board and full board.</p>
+        </a>
+        <a class="mini-card" href="/celebrations/" style="text-decoration:none">
+          <p class="micro gold">Celebrate</p>
+          <h3 class="mt-2">Celebrations</h3>
+          <p class="mt-2">Birthdays, anniversaries and honeymoons.</p>
+        </a>
+        <a class="mini-card" href="/experiences/" style="text-decoration:none">
+          <p class="micro gold">Explore</p>
+          <h3 class="mt-2">Experiences</h3>
+          <p class="mt-2">Balloon flights, game drives and more.</p>
+        </a>
+        <a class="mini-card" href="/team-building/" style="text-decoration:none">
+          <p class="micro gold">Corporate</p>
+          <h3 class="mt-2">Team building</h3>
+          <p class="mt-2">Half-day, full-day and ultimate retreats.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

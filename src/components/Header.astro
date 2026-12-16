@@ -1,0 +1,131 @@
+---
+import { nav, site, contact } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => href !== '/' && path.startsWith(href.replace(/\/$/, ''));
+
+const panelNotes: Record<string, string> = {
+  Stay: 'Six residences, from the Deluxe Retreat to the Presidential Residence.',
+  Experiences: 'Wildlife, adventure and quiet pleasures in the Mount Kenya region.',
+  Celebrations: 'Birthdays, anniversaries and honeymoons, arranged end to end.',
+  Arrivals: 'Helicopter, VIP convoy and private road transfers.',
+  About: 'The ranch, the landscape and the practical details.',
+};
+
+const current = (href: string) => (path === href ? 'page' : undefined);
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="/" >
+      <img src="/logo.png" alt="" width="46" height="46" />
+      <span class="brand__word">
+        Acacia
+        <small>Ranch · Laikipia</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <ul class="nav__list">
+        {nav.map((item) => (
+          <li class={`nav__item${isActive(item.href) ? ' is-active' : ''}`}>
+            <a
+              class="nav__link"
+              href={item.href}
+              aria-current={current(item.href)}
+            >
+              {item.label}
+            </a>
+            {item.children && (
+              <div class="nav__panel">
+                <div class="nav__panel-inner">
+                  <div class="nav__panel-head">
+                    <span class="micro">{item.label}</span>
+                    <p>{panelNotes[item.label]}</p>
+                  </div>
+                  {item.children.map((child) => (
+                    <a href={child.href}>
+                      {child.label}
+                      {child.note && <span class="panel-note">{child.note}</span>}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href={contact.phoneHref}>{site.phoneDisplay}</a>
+      <a class="btn btn--small" href="/book/">Book</a>
+      <button
+        class="burger"
+        id="navOpen"
+        type="button"
+        aria-label="Open menu"
+        aria-controls="mobileDrawer"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="drawer__head">
+    <a class="brand" href="/" >
+      <img src="/logo.png" alt="" width="40" height="40" />
+      <span class="brand__word">Acacia<small>Ranch · Laikipia</small></span>
+    </a>
+    <button class="drawer__close" id="navClose" type="button" aria-label="Close menu">×</button>
+  </div>
+  <div class="drawer__body">
+    {nav.map((item) =>
+      item.children ? (
+        <details>
+          <summary>{item.label}</summary>
+          {item.children.map((child) => (
+            <a class="drawer-link" href={child.href}>{child.label}</a>
+          ))}
+        </details>
+      ) : (
+        <a href={item.href}>{item.label}</a>
+      ),
+    )}
+  </div>
+  <div class="drawer__footer">
+    <a class="btn" href="/book/">Book your stay</a>
+    <div class="drawer__contact">
+      <a href={contact.phoneHref}>{site.phoneDisplay}</a>
+      <a href={contact.whatsappHref} target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .nav__panel-head {
+    grid-column: 1 / -1;
+    padding: 0 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0.45rem;
+  }
+  .nav__panel-head .micro {
+    color: var(--gold-deep);
+    letter-spacing: 0.24em;
+  }
+  .nav__panel-head p {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .nav__item.is-active > .nav__link {
+    color: var(--gold-soft);
+  }
+  .site-header.is-solid .nav__item.is-active > .nav__link {
+    color: var(--gold-deep);
+  }
+</style>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Acacia Ranch logo">
+  <rect width="240" height="240" rx="52" fill="#26201a"/>
+  <circle cx="182" cy="50" r="8" fill="#d6b98a"/>
+  <path d="M120 92 C118 118 112 138 104 160 M120 92 C125 116 133 138 143 158" fill="none" stroke="#b98f5a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M36 80 Q120 42 204 80 Q162 98 120 94 Q78 98 36 80 Z" fill="#b98f5a"/>
+  <path d="M62 62 Q120 38 178 62 Q140 74 120 72 Q100 74 62 62 Z" fill="#d6b98a" opacity="0.85"/>
+  <path d="M56 178 H184" stroke="#faf7f0" stroke-width="7" stroke-linecap="round"/>
+</svg>

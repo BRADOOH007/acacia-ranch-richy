@@ -1,0 +1,49 @@
+---
+import Photo from './Photo.astro';
+import { kes, usd } from '../lib/format';
+
+interface Props {
+  name: string;
+  level: string;
+  price: number;
+  unit: string;
+  image: string;
+  position?: string;
+  lead?: string;
+  items: string[];
+  meta?: string;
+  arrive?: string;
+  imageAlt?: string;
+}
+
+const { name, level, price, unit, image, position, lead, items, meta, arrive, imageAlt } = Astro.props;
+---
+
+<article class="pkg-card reveal">
+  <div class="pkg-card__media">
+    <Photo
+      name={image}
+      alt={imageAlt ?? name}
+      widths={[480, 800, 1100]}
+      sizes="(max-width: 1024px) 100vw, 50vw"
+      position={position}
+    />
+  </div>
+  <div class="pkg-card__body">
+    <p class="micro gold">{level}</p>
+    <p class="pkg-card__price mt-2">
+      {kes(price)}
+      <span class="approx">{usd(price)} · {unit}</span>
+    </p>
+    <h3>{name}</h3>
+    {lead && <p>{lead}</p>}
+    {meta && <p class="small mt-2">{meta}</p>}
+    <ul class="check-list mt-3">
+      {items.map((item) => <li>{item}</li>)}
+    </ul>
+    {arrive && <p class="note-box mt-4"><strong>Arrival treatment:</strong> {arrive}</p>}
+    <div class="actions">
+      <a class="btn btn--line btn--small" href="/book/">Add to booking</a>
+    </div>
+  </div>
+</article>

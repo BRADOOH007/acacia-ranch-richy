@@ -1,0 +1,165 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ExperienceCard from '../../components/ExperienceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { experiences, gameDrives } from '../../data/experiences';
+import { kes } from '../../lib/format';
+
+const title = 'Experiences & Activities | Acacia Ranch, Laikipia';
+const description =
+  'Hot air balloon flights, Saturday ATV trails, horse riding, archery, zip lining, paintball, game drives and bush picnics at Acacia Ranch, Laikipia, Kenya.';
+
+const signature = experiences.filter((item) => item.category === 'signature');
+const ranch = experiences.filter((item) => item.category === 'ranch');
+
+const experienceList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Experiences at Acacia Ranch',
+  itemListElement: experiences.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    url: `https://acaciaranch.co.ke/experiences/${item.slug}/`,
+  })),
+};
+---
+
+<Base title={title} description={description} image="/og/experiences.jpg" jsonLd={[experienceList]}>
+  <PageHero
+    eyebrow="Experiences & activities"
+    title="Adventure in the Mount Kenya region."
+    description="From a sunrise balloon flight to a guided night trail, a quiet bush picnic and a game drive across Laikipia. Add any experience to your stay."
+    image="balloon-1"
+    imageAlt="Hot air balloon above the Laikipia landscape at sunrise"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Experiences', href: '/experiences/' }]}
+  >
+    <div class="actions">
+      <a class="btn" href="/book/">Plan your stay</a>
+      <a class="btn btn--ghost" href="#all-experiences">All experiences</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead
+        eyebrow="Signature experiences"
+        title="Two moments worth setting the day around"
+        intro="The ranch's signature experiences are the ones guests plan their stay around: a Saturday night on the trail, and a sunrise above the plains."
+      />
+
+      {signature.map((item, index) => (
+        <div class={`feature-row${index % 2 === 1 ? ' feature-row--reverse' : ''}`}>
+          <div class="feature-row__media reveal">
+            <Photo
+              name={item.image}
+              alt={item.name}
+              widths={[520, 900, 1300]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              position={item.position}
+            />
+          </div>
+          <div class="feature-row__body reveal reveal-delay-1">
+            <p class="eyebrow">{item.badge}</p>
+            <h2>{item.name}</h2>
+            <p class="lead">{item.summary}</p>
+            <p>{item.intro[0]}</p>
+            <div class="feature-row__meta">
+              <div><b>{kes(item.price)}</b><span>{item.unit}</span></div>
+              <div><b>{item.slug === 'night-atv-drive' ? 'Saturdays' : 'Sunrise'}</b><span>{item.slug === 'night-atv-drive' ? 'From 6 pm' : 'Early morning'}</span></div>
+              <div><b>{item.includes.length}</b><span>Inclusions</span></div>
+            </div>
+            <div class="actions">
+              <a class="btn" href={`/experiences/${item.slug}/`}>View experience</a>
+              <a class="btn btn--line" href="/book/">Add to booking</a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--sand" id="all-experiences">
+    <div class="container">
+      <SectionHead
+        eyebrow="The full collection"
+        title="Choose your version of the day"
+        intro="Fast and bright, slow and quiet, competitive or entirely private. Every experience is guided, briefed and arranged around your stay."
+        split
+      >
+        <a class="btn btn--line" href="/book/">Build your itinerary</a>
+      </SectionHead>
+
+      <div class="card-grid">
+        {ranch.map((item) => (
+          <ExperienceCard
+            href={`/experiences/${item.slug}/`}
+            name={item.name}
+            image={item.image}
+            summary={item.summary}
+            meta={`${kes(item.price)} · ${item.unit}`}
+            sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <p class="eyebrow">Wildlife</p>
+        <h2>Game drives across Laikipia.</h2>
+        <p class="lead mt-3">
+          Shared or private, half-day or full-day, with a professional driver-guide and the freedom
+          to stop when something is worth watching.
+        </p>
+        <p>
+          Shared half-day drives begin at {kes(gameDrives[0].price)} per person; a private full day
+          for up to six guests is {kes(gameDrives[3].price)} per vehicle. Picnic lunch is included on
+          full-day drives.
+        </p>
+        <div class="actions mt-4">
+          <a class="btn" href="/experiences/game-drives/">Game drive packages</a>
+        </div>
+      </div>
+      <div class="media-frame media-frame--wide reveal reveal-delay-1">
+        <Photo name="gamedrive-2" alt="Wildlife viewed on a game drive from Acacia Ranch" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container split split--reverse">
+      <div class="reveal">
+        <p class="eyebrow">Younger guests</p>
+        <h2>Twelve activities for children.</h2>
+        <p class="lead mt-3">
+          Gaming, quad bikes, climbing towers, trampoline, train rides, cycling, boat riding, heated
+          swimming, roller skating, go-karting and more.
+        </p>
+        <p>
+          For Full Board guests, all twelve kids' activities are complimentary. For half board guests
+          and day visitors, activities are charged individually per child.
+        </p>
+        <div class="actions mt-4">
+          <a class="btn" href="/kids/">Kids' activities & prices</a>
+        </div>
+      </div>
+      <div class="media-frame media-frame--wide reveal reveal-delay-1">
+        <Photo name="gaming-1" alt="Gaming lounge for children at Acacia Ranch" widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 48vw" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    image="nightatv-2"
+    eyebrow="Experiences"
+    title="Build a stay around one good idea."
+    text="Tell us what you would like to do and how much time you have. We will fit the experiences around your stay and confirm everything on WhatsApp."
+    ctaLabel="Enquire about experiences"
+    ctaHref="/book/" imageAlt="Night ATV ride at Acacia Ranch" />
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+---
+
+<Base
+  title="Page Not Found | Acacia Ranch"
+  description="The page you were looking for could not be found. Explore the suites, experiences, celebrations and arrivals at Acacia Ranch."
+  noindex
+>
+  <section class="not-found">
+    <div class="container">
+      <p class="eyebrow" style="justify-content:center">404</p>
+      <h1>This path leads nowhere.</h1>
+      <p class="mt-3">
+        The page may have moved, or the link may be incomplete. The ranch is still where you left it.
+      </p>
+      <div class="actions mt-4" style="justify-content:center">
+        <a class="btn" href="/">Return home</a>
+        <a class="btn btn--line" href="/stay/">Explore the suites</a>
+        <a class="btn btn--line" href={contact.whatsappHref} target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+</Base>

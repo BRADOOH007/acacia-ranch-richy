@@ -1,0 +1,137 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { articles } from '../../data/journal';
+import type { Article } from '../../data/journal';
+import { site } from '../../data/site';
+import { shortDate } from '../../lib/format';
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const related = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.excerpt,
+  image: [`${site.url}/og/journal.jpg`],
+  datePublished: article.date,
+  dateModified: article.date,
+  author: {
+    '@type': 'Organization',
+    name: site.name,
+    url: site.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: site.name,
+    logo: { '@type': 'ImageObject', url: `${site.url}/logo.png` },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+};
+---
+
+<Base
+  title={article.seoTitle}
+  description={article.seoDescription}
+  image="/og/journal.jpg"
+  imageAlt={article.title}
+  type="article"
+  publishedTime={article.date}
+  modifiedTime={article.date}
+  jsonLd={[articleSchema]}
+>
+  <PageHero
+    eyebrow={article.category}
+    title={article.title}
+    description={article.excerpt}
+    image={article.image}
+    imageAlt={article.title}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'The Journal', href: '/journal/' },
+      { label: article.title },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="article-body">
+        <div class="article-meta">
+          <span>{article.category}</span>
+          <span>{shortDate(article.date)}</span>
+          <span>{article.readTime} min read</span>
+          <span>By {site.name}</span>
+        </div>
+
+        <p class="lead">{article.intro}</p>
+
+        {article.sections.map((section) => (
+          <>
+            {section.heading && <h2>{section.heading}</h2>}
+            {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+            {section.list && (
+              <ul>
+                {section.list.map((item) => <li>{item}</li>)}
+              </ul>
+            )}
+          </>
+        ))}
+      </div>
+
+      <div class="container-narrow mt-5" style="width:auto">
+        <div class="note-box">
+          <strong>Planning a stay?</strong> Tell us your dates and the occasion, and we will send
+          availability, a considered recommendation and a clear quote on WhatsApp.
+          <div class="actions mt-3">
+            <a class="btn btn--line btn--small" href="/book/">Book your stay</a>
+            <a class="btn btn--line btn--small" href="/contact/">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight">
+    <div class="container">
+      <SectionHead eyebrow="Keep reading" title="More from the journal" split>
+        <a class="btn btn--line" href="/journal/">All articles</a>
+      </SectionHead>
+      <div class="grid grid--2">
+        {related.map((item) => (
+          <a class="article-card" href={`/journal/${item.slug}/`}>
+            <div class="article-card__media">
+              <Photo name={item.image} alt={item.title} widths={[520, 900, 1300]} sizes="(max-width: 1024px) 100vw, 50vw" />
+            </div>
+            <p class="micro">{item.category} · {item.readTime} min read</p>
+            <h3>{item.title}</h3>
+            <p>{item.excerpt}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    image="royal-4"
+    eyebrow="Acacia Ranch"
+    title="Turn the reading into a stay."
+    text="Send us your dates and we will take it from there."
+    ctaLabel="Book your stay"
+    ctaHref="/book/" imageAlt="Suite interior at Acacia Ranch" />
+</Base>
